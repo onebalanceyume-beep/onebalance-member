@@ -69,8 +69,8 @@ main { max-width:480px; margin:0 auto; padding:18px 14px 100px; }
 .slot { min-width:0; white-space:nowrap; }
 .cal-grid { grid-template-columns:repeat(7,minmax(0,1fr)); }
 .flow-box { background:var(--green-p); border:2px solid var(--green); border-radius:14px; padding:14px 14px 12px; margin-bottom:14px; }
-.flow-box .flow-ttl { font-size:15px; font-weight:900; color:var(--green); line-height:1.5; margin-bottom:6px; }
-.flow-box .flow-sub { font-size:12px; font-weight:700; color:var(--g600); line-height:1.7; }
+.flow-box .flow-ttl { font-size:20px; font-weight:900; color:var(--green); line-height:1.5; margin-bottom:6px; }
+.flow-box .flow-sub { font-size:14px; font-weight:700; color:var(--g600); line-height:1.7; }
 .slot { padding:13px 4px; border-radius:12px; border:2px solid var(--g200); background:var(--white); font-size:14px; font-weight:900; text-align:center; cursor:pointer; font-family:var(--font); touch-action:manipulation; }
 .slot.busy { color:#fff; background:var(--red); border-color:var(--red); font-weight:900; cursor:not-allowed; pointer-events:none; text-decoration:none; }
 .slot.sel { background:linear-gradient(135deg,#2E8B57,#5BA77A); border-color:transparent; color:white; }
@@ -97,11 +97,11 @@ main { max-width:480px; margin:0 auto; padding:18px 14px 100px; }
 .notice { background:var(--yl-p); border-radius:12px; padding:11px 13px; font-size:11px; color:var(--g600); line-height:1.7; margin-bottom:14px; font-weight:600; border-left:4px solid var(--yellow); }
 .notice.green { background:var(--green-p); border-left-color:var(--green); }
 .join-info { background:var(--white); border-radius:var(--r); border:1.5px solid var(--g200); padding:16px; box-shadow:0 3px 10px rgba(0,0,0,0.05); margin-bottom:14px; }
-.join-info h4 { font-size:13px; font-weight:900; color:var(--green); margin-bottom:10px; display:flex; align-items:center; gap:6px; padding-bottom:8px; border-bottom:1.5px dashed var(--g200); }
+.join-info h4 { font-size:17px; font-weight:900; color:var(--green); margin-bottom:10px; display:flex; align-items:center; gap:6px; padding-bottom:8px; border-bottom:1.5px dashed var(--g200); }
 .join-info ul { list-style:none; padding:0; margin:0 0 12px 0; }
-.join-info ul li { font-size:12px; color:var(--g600); line-height:1.8; font-weight:600; padding-left:18px; position:relative; margin-bottom:4px; }
+.join-info ul li { font-size:16px; color:var(--g900); line-height:1.7; font-weight:800; padding-left:24px; position:relative; margin-bottom:4px; }
 .join-info ul li::before { content:'✓'; position:absolute; left:0; color:var(--green); font-weight:900; }
-.join-info .sub { font-size:11px; color:var(--g400); margin-left:4px; }
+.join-info .sub { font-size:13px; color:var(--g400); margin-left:4px; }
 .rules-box { background:var(--red-p); border-radius:12px; padding:14px 16px; margin-bottom:14px; border-left:4px solid var(--red); }
 .rules-box h4 { font-size:12px; font-weight:900; color:var(--red); margin-bottom:10px; }
 .rules-box ol { padding-left:20px; }
@@ -166,8 +166,8 @@ main { max-width:480px; margin:0 auto; padding:18px 14px 100px; }
 
 <div class="join-info">
 <div class="flow-box">
-<div class="flow-ttl">🥊 入会手続きのあと、そのまま運動できます！</div>
-<div class="flow-sub">手続き → そのままトレーニング（最初は60分〜90分程度）<br>動ける服装でお越しください。</div>
+<div class="flow-ttl">🥊 入会手続きのあと、<br>そのまま運動できます！</div>
+<div class="flow-sub">手続き → そのままトレーニング<br>最初は60分〜90分程度です。<br>動ける服装でお越しください。</div>
 </div>
 
 <h4 style="margin-top:12px;">👕 持ってくるもの</h4>
@@ -176,16 +176,20 @@ main { max-width:480px; margin:0 auto; padding:18px 14px 100px; }
 <li>タオル<span class="sub">※ジム内で販売あり</span></li>
 <li>上靴（裏が綺麗な靴）</li>
 <li>日割り計算分のお金</li>
-<li>口座番号がわかるもの<span class="sub">※通帳・キャッシュカードなど</span></li>
+<li>口座番号がわかるもの<span class="sub" style="display:block;margin-left:0;">※通帳・キャッシュカードなど</span></li>
 <li>銀行印</li>
 </ul>
+<div style="background:var(--red-p);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;margin:-4px 0 14px;font-size:16px;font-weight:900;color:var(--red);line-height:1.6;">
+⚠️ ご注意：ネット銀行の口座は<br>ご利用いただけません。<br>
+<span style="font-weight:700;color:var(--g600);font-size:13px;">ネット銀行以外の金融機関の口座をご用意ください。</span>
+</div>
 
 <h4>💰 お支払いについて</h4>
-<p style="font-size:12px;color:var(--g600);line-height:1.7;font-weight:600;margin-bottom:8px;">
+<p style="font-size:14px;color:var(--g900);line-height:1.8;font-weight:700;margin-bottom:8px;">
 選んだコース・入会日によって最初にお支払いいただく金額は変わります。<br>
 月会費は毎月10日締めのため、<strong style="color:var(--green)">日割り計算でご請求いたしますのでご安心ください。</strong>
 </p>
-<p style="font-size:11px;color:var(--g400);line-height:1.6;font-weight:600;">
+<p style="font-size:14px;color:var(--g900);line-height:1.7;font-weight:800;">
 支払い方法：現金・クレジットカード（VISA・Mastercard・JCB）・PayPay・J-coin（ジムでのお支払い）
 </p>
 </div>
