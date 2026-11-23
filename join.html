@@ -64,7 +64,13 @@ main { max-width:480px; margin:0 auto; padding:18px 14px 100px; }
 .gcal-txt.ok { color:#059669; }
 .gcal-txt.err { color:var(--red); }
 .gcal-txt.loading { color:var(--g400); }
-.slots-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-bottom:14px; }
+.slots-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-bottom:14px; width:100%; }
+.slots-grid .slot-empty { grid-column:1 / -1; text-align:center; color:var(--g400); font-size:13px; font-weight:700; padding:14px 0; line-height:1.6; }
+.slot { min-width:0; white-space:nowrap; }
+.cal-grid { grid-template-columns:repeat(7,minmax(0,1fr)); }
+.flow-box { background:var(--green-p); border:2px solid var(--green); border-radius:14px; padding:14px 14px 12px; margin-bottom:14px; }
+.flow-box .flow-ttl { font-size:15px; font-weight:900; color:var(--green); line-height:1.5; margin-bottom:6px; }
+.flow-box .flow-sub { font-size:12px; font-weight:700; color:var(--g600); line-height:1.7; }
 .slot { padding:13px 4px; border-radius:12px; border:2px solid var(--g200); background:var(--white); font-size:14px; font-weight:900; text-align:center; cursor:pointer; font-family:var(--font); touch-action:manipulation; }
 .slot.busy { color:#fff; background:var(--red); border-color:var(--red); font-weight:900; cursor:not-allowed; pointer-events:none; text-decoration:none; }
 .slot.sel { background:linear-gradient(135deg,#2E8B57,#5BA77A); border-color:transparent; color:white; }
@@ -159,11 +165,10 @@ main { max-width:480px; margin:0 auto; padding:18px 14px 100px; }
 <p class="sec">お客様情報</p>
 
 <div class="join-info">
-<h4>🥊 入会手続きについて</h4>
-<p style="font-size:12px;color:var(--g600);line-height:1.7;font-weight:600;margin-bottom:10px;">
-入会手続き後、そのまま運動できます！<br>
-最初の運動は60分〜90分程度になります。
-</p>
+<div class="flow-box">
+<div class="flow-ttl">🥊 入会手続きのあと、そのまま運動できます！</div>
+<div class="flow-sub">手続き → そのままトレーニング（最初は60分〜90分程度）<br>動ける服装でお越しください。</div>
+</div>
 
 <h4 style="margin-top:12px;">👕 持ってくるもの</h4>
 <ul>
@@ -171,6 +176,8 @@ main { max-width:480px; margin:0 auto; padding:18px 14px 100px; }
 <li>タオル<span class="sub">※ジム内で販売あり</span></li>
 <li>上靴（裏が綺麗な靴）</li>
 <li>日割り計算分のお金</li>
+<li>口座番号がわかるもの<span class="sub">※通帳・キャッシュカードなど</span></li>
+<li>銀行印</li>
 </ul>
 
 <h4>💰 お支払いについて</h4>
@@ -179,7 +186,7 @@ main { max-width:480px; margin:0 auto; padding:18px 14px 100px; }
 月会費は毎月10日締めのため、<strong style="color:var(--green)">日割り計算でご請求いたしますのでご安心ください。</strong>
 </p>
 <p style="font-size:11px;color:var(--g400);line-height:1.6;font-weight:600;">
-支払い方法：現金・PayPay・J-coin（ジムでのお支払い）
+支払い方法：現金・クレジットカード（VISA・Mastercard・JCB）・PayPay・J-coin（ジムでのお支払い）
 </p>
 </div>
 
@@ -388,7 +395,7 @@ function fetchSlots() {
     txt.className = "gcal-txt ok";
     txt.textContent = "✅ 空き状況を取得しました";
     if (!res.slots || res.slots.length === 0) {
-      grid.innerHTML = "<p style='color:var(--g400);font-size:12px;padding:8px 0;'>この日は空きがありません</p>";
+      grid.innerHTML = "<div class='slot-empty'>この日は空きがありません</div>";
       return;
     }
     for (var i = 0; i < res.slots.length; i++) {
