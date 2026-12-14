@@ -440,6 +440,7 @@ body.finished #hero{display:none}
     <div class="field"><label>メールアドレス<span class="req">*</span></label><input type="email" id="email" placeholder="example@email.com"></div>
     <div class="field"><label>ご住所<span class="req">*</span></label><input id="address" placeholder="鳥取県米子市〇〇"></div>
     <div class="field"><label>勤務先・学校名</label><input id="workplace" placeholder="〇〇株式会社"></div>
+    <div class="field"><label>ご紹介者のお名前（ご紹介の方がいる場合）</label><input id="referrer" placeholder="紹介してくれた方のお名前"></div>
     <div class="sub-lbl" style="margin-top:6px">緊急連絡先</div>
     <div class="field"><label>お名前</label><input id="emergency-name" placeholder="山田 花子"></div>
     <div class="row">
@@ -1175,6 +1176,7 @@ function renderConfirm(){
     ['電話', document.getElementById('tel').value],
     ['メール', document.getElementById('email').value],
     ['住所', document.getElementById('address').value],
+    ...(document.getElementById('referrer').value.trim()?[['ご紹介者', document.getElementById('referrer').value.trim()]]:[]),
     ['コース', state.course?state.course.name + (state.course.sub||''):''],
     ...(state.weeklyDays.length?[['曜日', state.weeklyDays.join('・')]]:[]),
     ['入会日', formatDateJP(state.joinDate)],
@@ -1266,6 +1268,7 @@ function submit(){
     email: document.getElementById('email').value.trim(),
     address: document.getElementById('address').value.trim(),
     workplace: document.getElementById('workplace').value.trim(),
+    referrer: document.getElementById('referrer').value.trim(),
     joinDate: state.joinDate,
     course: state.course.id,
     bank: document.getElementById('bank').value,
@@ -1287,6 +1290,8 @@ function submit(){
     freeStartMonth: f.freeStartMonth || '',
     source: '新アプリ'
   };
+  // 紹介者がいる場合は保存先の既存列（source）にも名前を残す（保存先GASが referrer 列に未対応でも消えないように）
+  if(payload.referrer) payload.source = '新アプリ｜紹介者：' + payload.referrer;
 
   const url = GAS2_URL + '?action=submitNyukai&data=' + encodeURIComponent(JSON.stringify(payload));
 
