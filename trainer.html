@@ -1253,7 +1253,7 @@ function renderFL(){
     const fs=m[month]||'';const isPaid=fs==='✅';const isWarn=fs==='⚠️';
     let badge=isPaid?`<button class="fb fp" onclick="manF('${m.id}')">✅ 入金済</button>`:isWarn?'<span class="fb fu">⚠️ 要確認</span>':`<button class="fb fe" onclick="manF('${m.id}')">タップで確認済</button>`;
     const bc=isPaid?'#27ae60':isWarn?'#e67e22':'var(--red)';
-    return `<div class="mi" style="border-left-color:${bc}"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="mname">${m.name}</div><div class="mkana">¥${Number(m.fee||0).toLocaleString()}/月${m.kouzaName?' ・ '+m.kouzaName:''}</div></div>${badge}</div></div>`;
+    return `<div class="mi" style="border-left-color:${bc}"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="mname">${m.name}${m.bank?`<span style="font-size:11px;font-weight:600;color:var(--text2);margin-left:8px">${escapeHtml(m.bank)}</span>`:''}</div><div class="mkana">¥${Number(m.fee||0).toLocaleString()}/月${m.kouzaName?' ・ '+m.kouzaName:''}</div></div>${badge}</div></div>`;
   }).join('')||'<p style="color:var(--text2);padding:20px;text-align:center">データなし</p>';
 }
 function setFeeFilter(f){FEE_FILTER=f;renderFL();}
