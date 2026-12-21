@@ -184,6 +184,13 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
 .g-loading-overlay.show{display:flex;}
 .g-spinner{width:44px;height:44px;border:5px solid #f0f0f0;border-top-color:#DB444C;border-right-color:#5BB9CD;border-radius:50%;animation:g-spin .7s linear infinite;}
 @keyframes g-spin{to{transform:rotate(360deg);}}
+
+.ggrid{display:flex!important;flex-direction:column;gap:6px;grid-template-columns:none!important;}
+.lvbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid #ddd;border-radius:8px;padding:10px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.lvbtn .lvmark{flex:0 0 28px;height:28px;border:2px solid #333;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#DD0B1B;}
+.lvbtn.on{background:#fff1f2;border-color:#DD0B1B;}
+.lvbtn.on .lvmark{background:#DD0B1B;color:#fff;border-color:#DD0B1B;}
+.lvbtn b{color:#DD0B1B;margin-right:4px;}
 </style>
 </head>
 <body>
@@ -371,7 +378,7 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
       <div style="font-size:12px;font-weight:800;color:var(--text2);margin-bottom:6px">理由別内訳</div>
       <div id="cs-reasons" style="font-size:13px;line-height:2.2"></div>
     </div>
-    <div class="card"><div class="card-title">グレード別 在籍人数</div><div id="grade-bars" style="display:flex;flex-direction:column;gap:12px;margin-top:4px"></div></div>
+    <div class="card"><div class="card-title">Lv.別 在籍人数</div><div id="grade-bars" style="display:flex;flex-direction:column;gap:12px;margin-top:4px"></div></div>
   </div>
 </div>
 
@@ -469,16 +476,12 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
       <button class="btn btn-blue btn-sm" onclick="changeCourse()">💾 コースを変更する</button>
     </div>
     <div class="ms">
-      <div class="mst">グレード変更</div>
+      <div class="mst">Lv.（できたらタップで○。もう一度タップで消える）</div>
       <div class="ggrid" id="gg"></div>
     </div>
     <div class="ms">
       <div class="mst">マイスターバッジ付与</div>
       <div class="badge-award" id="badge-award"></div>
-    </div>
-    <div class="ms">
-      <div class="mst">カリキュラム進捗</div>
-      <div class="cur-list" id="cur-list"></div>
     </div>
     <div class="ms">
       <div class="mst">状態変更</div>
@@ -839,19 +842,41 @@ function renderSt(d){
       {label:'女性',data:typeLabels.map(l=>(ttg[l]||{}).女性||0),backgroundColor:'rgba(219,68,76,0.85)',borderRadius:4,borderSkipped:false}
     ],null,{multiDataset:true,legend:true});document.getElementById('type-legend').innerHTML=typeLabels.map(l=>{const g=ttg[l]||{};const male=g.男性||0;const female=g.女性||0;const tot=male+female||1;const mp=Math.round(male/tot*100);const fp=100-mp;return `<div style="margin-bottom:6px"><b>${l}</b>（計${tot}人）：男性 ${male}人(${mp}%) ／ 女性 ${female}人(${fp}%)</div>`;}).join('');
   }
-  const gradeOrder=['ホワイト前','ホワイト','グリーン','ブルー','オレンジ','レッド','ゴールド'];
-  const gc=d.gradeCounts||{};const maxG=Math.max(...gradeOrder.map(g=>gc[g]||0),1);
-  document.getElementById('grade-bars').innerHTML=gradeOrder.map(g=>{
-    const cnt=gc[g]||0;const pct=Math.round(cnt/maxG*100);const col=GRADE_COLORS[g]||'#ccc';
-    return `<div class="grade-bar-wrap"><div class="grade-bar-label"><span style="color:${col};font-weight:800">${g}</span><span style="color:var(--text2)">${cnt}人</span></div><div class="grade-bar-bg"><div class="grade-bar-fill" style="background:${col};width:${pct}%"></div></div></div>`;
-  }).join('');
+  renderLvBars();
 }
 
+const LV_NB=['構え・ガード・戻し','ジャブ','ストレート（ワンツー）','ステップ（前後）','フック（左右）','アッパー（左右）','サイドステップ（左右）','ボディ（ジャブ・ストレート）','ディフェンス','マスボクシング 2分1R','ブロッキング','ショートレンジ','ボディアッパー','基本カウンター','スパーリング'];
+const LV_NK=['構え・ガード・戻し','ジャブ・ストレート','ミドルキック','フック・アッパー','膝蹴り','フットワーク＋コンボ'];
+const LV_GROUPS=[
+  {k:'g0',n:'Lv.0',c:'#95a5a6',t:n=>n===0},
+  {k:'g1',n:'Lv.1〜2',c:'#DD0B1B',t:n=>n>=1&&n<=2},
+  {k:'g2',n:'Lv.3〜5',c:'#DD0B1B',t:n=>n>=3&&n<=5},
+  {k:'g3',n:'Lv.6〜10',c:'#DD0B1B',t:n=>n>=6&&n<=10},
+  {k:'g4',n:'Lv.11〜',c:'#DD0B1B',t:n=>n>=11}
+];
+function isKick(m){return /キック/.test(m.course||'');}
+function lvIds(m){
+  if(isKick(m))return LV_NK.map((_,i)=>'klv'+(i+1));
+  const max=/スパーリング/.test(m.course||'')?15:10;
+  return LV_NB.slice(0,max).map((_,i)=>'lv'+(i+1));
+}
+function curLv(m){
+  const p=m.progress||{};const ids=isKick(m)?LV_NK.map((_,i)=>'klv'+(i+1)):LV_NB.map((_,i)=>'lv'+(i+1));
+  let n=0;for(const id of ids){if(p[id]==='○')n++;else break;}return n;
+}
+function lvGroup(m){const n=curLv(m);const g=LV_GROUPS.find(g=>g.t(n));return g?g.k:'g0';}
 function renderGradeFilter(){
   const container=document.getElementById('grade-filter');
-  const allBtn=`<button class="gf-btn active" style="background:#f0f0f0;color:#555;" onclick="setGF('',this)">全グレード</button>`;
-  const gradeBtns=GR.map(g=>`<button class="gf-btn" style="background:${g.b};color:${g.c};" onclick="setGF('${g.n}',this)">${g.n}</button>`).join('');
+  const allBtn=`<button class="gf-btn active" style="background:#f0f0f0;color:#555;" onclick="setGF('',this)">全Lv.</button>`;
+  const gradeBtns=LV_GROUPS.map(g=>`<button class="gf-btn" style="background:#fff;color:${g.c};border-color:#eee" onclick="setGF('${g.k}',this)">${g.n}</button>`).join('');
   container.innerHTML=allBtn+gradeBtns;
+}
+function renderLvBars(){
+  const el=document.getElementById('grade-bars');if(!el)return;
+  const act=(AM||[]).filter(m=>m.status==='在籍');
+  const cnt={};LV_GROUPS.forEach(g=>cnt[g.k]=0);act.forEach(m=>{cnt[lvGroup(m)]++;});
+  const mx=Math.max(...Object.values(cnt),1);
+  el.innerHTML=LV_GROUPS.map(g=>`<div class="grade-bar-wrap"><div class="grade-bar-label"><span style="color:${g.c};font-weight:800">${g.n}</span><span style="color:var(--text2)">${cnt[g.k]}人</span></div><div class="grade-bar-bg"><div class="grade-bar-fill" style="background:linear-gradient(90deg,#FF7A7F,#DD0B1B);width:${Math.round(cnt[g.k]/mx*100)}%"></div></div></div>`).join('');
 }
 
 function setGF(grade,btn){
@@ -901,7 +926,7 @@ async function loadM(){
     const d=await api({action:'getMembers'});
     if(d.status!=='ok')throw 0;
     AM=d.data;FM=[...AM];CP=1;
-    renderML();renderFL();
+    renderML();renderFL();renderLvBars();
     document.getElementById('mc').textContent=`${AM.filter(m=>m.status==='在籍').length}人在籍`;
     renderFeeSummary();
   }catch(e){
@@ -916,7 +941,7 @@ function filterM(){
   FM=AM.filter(m=>{
     const nameOk=!q||m.name.includes(q)||(m.kana||'').toLowerCase().includes(q);
     const statusOk=!f||m.status===f;
-    const gradeOk=!GF||m.grade===GF;
+    const gradeOk=!GF||lvGroup(m)===GF;
     return nameOk&&statusOk&&gradeOk;
   });
   CP=1;renderML();
@@ -932,13 +957,13 @@ function isStillVisible(m){
 function renderML(){
   const start=(CP-1)*PG;
   const pg=FM.slice(start,start+PG);
-  document.getElementById('mc').textContent=GF?`「${GF}」${FM.length}人`:`${AM.filter(m=>m.status==='在籍').length}人在籍`;
+  document.getElementById('mc').textContent=GF?`「${(LV_GROUPS.find(g=>g.k===GF)||{}).n}」${FM.length}人`:`${AM.filter(m=>m.status==='在籍').length}人在籍`;
   document.getElementById('ml').innerHTML=pg.map(m=>{
     const sc=m.status==='在籍'?'act':m.status==='休会'?'vac':'res';
     const stColor=m.status==='在籍'?'bg':m.status==='休会'?'bb':m.status==='退会予定'?'bo':'bgr';
     const sb=`<span class="badge ${stColor}">${m.status}</span>`;
     const cb=m.course?`<span class="badge br">${m.course.substring(0,16)}</span>`:'';
-    const gb=m.grade?`<span class="badge bo">${m.grade}</span>`:'';
+    const gb=`<span class="badge bo">Lv.${curLv(m)}</span>`;
     const isWeekly=(m.course||'').includes('週');
     const db=isWeekly&&(m.day1||m.day2)?`<span class="days-badge">${m.day1||'?'}・${m.day2||'?'}</span>`:'';
     return `<div class="mi ${sc}" onclick="opM('${m.id}')">
@@ -987,11 +1012,7 @@ function opM(id){
     daysInfo.style.display='none';
   }
 
-  document.getElementById('gg').innerHTML=GR.map(g=>`
-    <button class="gbtn ${m.grade===g.n?'sel':''}" style="background:${g.b};color:${g.c}" onclick="selG('${g.n}')">
-      <div style="font-weight:700;">${g.n}</div>
-      <div style="font-size:9px;font-weight:500;margin-top:3px;opacity:0.85;line-height:1.3;">${g.d}</div>
-    </button>`).join('');
+  renderLvGrid(m);
   const badges=m.badges||{};
   document.getElementById('badge-award').innerHTML=BADGES_DEF.map(b=>{
     const awarded=!!badges[b.key];
@@ -999,13 +1020,6 @@ function opM(id){
       ${b.stars} ${b.name.replace('マイスター','')}<br>
       <span style="font-size:10px;font-weight:600;">${awarded?'✓ 付与済み':'タップで付与'}</span>
     </button>`;
-  }).join('');
-  const prog=m.progress||{};
-  document.getElementById('cur-list').innerHTML=CURRICULUM_ITEMS.map(c=>{
-    const st=prog[c.id]||'未着手';
-    const cls=st==='合格'?'done':st==='挑戦中'?'trying':'';
-    const scls=st==='合格'?'cs-done':st==='挑戦中'?'cs-try':'cs-none';
-    return `<div class="cur-item ${cls}"><span class="cur-name">${c.name}</span><span class="cur-status ${scls}">${st}</span></div>`;
   }).join('');
   document.getElementById('mm').classList.add('open');
 }
@@ -1053,19 +1067,28 @@ async function saveDays(){
 function clm(e){if(e.target===document.getElementById('mm'))clmd();}
 function clmd(){document.getElementById('mm').classList.remove('open');}
 
-async function selG(grade){
+function renderLvGrid(m){
+  const names=isKick(m)?LV_NK:LV_NB;const ids=lvIds(m);const p=m.progress||{};
+  document.getElementById('gg').innerHTML=ids.map((id,i)=>{
+    const on=p[id]==='○';
+    return `<button class="lvbtn ${on?'on':''}" onclick="tgLv('${id}')"><span class="lvmark">${on?'○':''}</span><span class="lvtxt"><b>Lv.${i+1}</b> ${names[i]}</span></button>`;
+  }).join('');
+}
+async function tgLv(id){
   if(!CM)return;
+  const m=AM.find(x=>x.id===CM.id)||CM;
+  m.progress=m.progress||{};CM.progress=m.progress;
+  const prev=m.progress[id]==='○';const next=prev?'':'○';
+  m.progress[id]=next?'○':'未着手';
+  renderLvGrid(m);renderML();renderLvBars();
   try{
-    await api({action:'updateGrade',id:CM.id,grade});
-    CM.grade=grade;
-    const m=AM.find(m=>m.id===CM.id);
-    if(m)m.grade=grade;
-    document.querySelectorAll('.gbtn').forEach(b=>{
-      const isThis=b.querySelector('div')?.textContent===grade;
-      b.classList.toggle('sel',isThis);
-    });
-    toast(`グレード「${grade}」に変更`);renderML();
-  }catch(e){toast('エラー',true);}
+    const u=new URL(gurl());
+    u.searchParams.set('action','updateCurriculum');u.searchParams.set('id',CM.id);u.searchParams.set('item',id);u.searchParams.set('status',next);u.searchParams.set('_t',Date.now());
+    const r=await fetch(u.toString(),{cache:'no-store'});const j=await r.json();
+    if(j.status!=='ok'||j.data!=='ok')throw new Error(String(j.data));
+  }catch(e){
+    m.progress[id]=prev?'○':'未着手';renderLvGrid(m);renderML();renderLvBars();toast('保存できませんでした',true);
+  }
 }
 
 async function toggleBadge(key,name){
