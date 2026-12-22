@@ -203,6 +203,16 @@ body.no-scroll{overflow:hidden;}
 .free-month-banner .fm-label{font-size:10px;opacity:.9;font-weight:700;letter-spacing:.1em;margin-bottom:4px}
 .free-month-banner .fm-main{font-size:16px;font-weight:800;margin:4px 0}
 .free-month-banner .fm-sub{font-size:11px;opacity:.95;margin-top:4px}
+
+#link-ov{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:rgba(11,27,51,.92);align-items:center;justify-content:center;padding:16px;font-family:Helvetica,Arial,sans-serif}
+#link-ov .lb{background:#fff;border-radius:16px;padding:24px 20px;width:100%;max-width:380px}
+#link-ov h2{font-size:20px;margin:0 0 6px;color:#0B1B33}
+#link-ov p{font-size:13px;color:#555;margin:0 0 14px;line-height:1.6}
+#link-ov label{display:block;font-size:12px;font-weight:700;color:#0B1B33;margin:10px 0 4px}
+#link-ov input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #ccc;border-radius:10px;font-family:inherit}
+#link-ov button{width:100%;margin-top:16px;padding:14px;font-size:16px;font-weight:700;color:#fff;background:#DB444C;border:0;border-radius:10px;font-family:inherit}
+#link-ov button:disabled{opacity:.6}
+#link-msg{color:#DB444C;font-size:13px;margin-top:10px;min-height:18px}
 </style>
 </head>
 <body>
@@ -609,9 +619,64 @@ window.onload = async () => {
     await loadFreeMonthInfo();
   } else {
     document.getElementById('member-name').textContent = 'ゲスト';
-    document.getElementById('member-grade').textContent = '入会メールのURLを一度開いてください';
+    document.getElementById('member-grade').textContent = '会員確認中…';
+    lineAutoLink();
   }
 };
+
+/* ===== LINE自動連携（LIFF）: 初回だけ名前＋誕生日、以降は自動 ===== */
+const LIFF_ID = '2008906687-OqQMRtK1';
+let LINE_UID = '';
+function guestMsg(){
+  document.getElementById('member-name').textContent = 'ゲスト';
+  document.getElementById('member-grade').textContent = '会員さまはLINEのメニューから開いてください';
+}
+function loadLiffSdk(){
+  return new Promise((res,rej)=>{
+    if(window.liff) return res();
+    const s=document.createElement('script');
+    s.src='https://static.line-scdn.net/liff/edge/2/sdk.js';
+    s.onload=()=>res(); s.onerror=()=>rej(new Error('sdk'));
+    document.head.appendChild(s);
+  });
+}
+async function lineAutoLink(){
+  try{
+    await loadLiffSdk();
+    await liff.init({liffId:LIFF_ID});
+    if(!liff.isLoggedIn()){ if(liff.isInClient()){ liff.login(); } else { guestMsg(); return; } return; }
+    const prof = await liff.getProfile();
+    LINE_UID = prof.userId;
+    const r = await api({action:'getMemberIdByLine', userId:LINE_UID});
+    if(r && r.status==='ok' && r.data && r.data.found){
+      await applyMemberId(r.data.memberId);
+    } else {
+      showLinkForm();
+    }
+  }catch(e){ guestMsg(); }
+}
+async function applyMemberId(id){
+  MEMBER_ID = id;
+  try{ localStorage.setItem('ob_member_id', id); }catch(e){}
+  const ov=document.getElementById('link-ov'); if(ov) ov.style.display='none';
+  await loadMember();
+  await loadFreeMonthInfo();
+}
+function showLinkForm(){
+  document.getElementById('member-grade').textContent = '初回のみ会員確認をお願いします';
+  document.getElementById('link-ov').style.display='flex';
+}
+async function submitLink(){
+  const name=document.getElementById('link-name').value.trim();
+  const birth=document.getElementById('link-birth').value.replace(/\D/g,'');
+  const msg=document.getElementById('link-msg');
+  if(!name||birth.length!==8){ msg.textContent='お名前と生年月日（8桁）を入力してください'; return; }
+  const btn=document.getElementById('link-btn'); btn.disabled=true; btn.textContent='確認中…'; msg.textContent='';
+  const r = await api({action:'linkMemberByLine', name:name, birth:birth, userId:LINE_UID});
+  btn.disabled=false; btn.textContent='確認する';
+  if(r && r.status==='ok' && r.data && r.data.success){ await applyMemberId(r.data.memberId); }
+  else { msg.textContent = (r && r.data && r.data.message) || '通信に失敗しました。もう一度お試しください'; }
+}
 
 async function loadMember(){
   try{
@@ -934,5 +999,16 @@ function toast(msg){
   setTimeout(()=>el.classList.remove('show'),2500);
 }
 </script>
+
+<div id="link-ov"><div class="lb">
+  <h2>会員確認（初回のみ）</h2>
+  <p>お名前と生年月日を入力すると、次回から自動であなたのマイページが開きます。</p>
+  <label>お名前（漢字またはカナ）</label>
+  <input id="link-name" type="text" autocomplete="name" placeholder="例：長尾 儀弘">
+  <label>生年月日（8桁の数字）</label>
+  <input id="link-birth" type="tel" inputmode="numeric" maxlength="8" placeholder="例：19900131">
+  <button id="link-btn" onclick="submitLink()">確認する</button>
+  <div id="link-msg"></div>
+</div></div>
 </body>
 </html>
