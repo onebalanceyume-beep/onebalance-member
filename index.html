@@ -490,7 +490,8 @@ body.no-scroll{overflow:hidden;}
 const GAS_URL = localStorage.getItem('gasUrl') || 'https://script.google.com/macros/s/AKfycbxF3UNSs89H6xC_BbcSVvepI676cSnthDimlpmj9JEacrwuoc6DIynLLC20Xl2SIQsxRg/exec';
 const GAS1_URL = 'https://script.google.com/macros/s/AKfycbxF3UNSs89H6xC_BbcSVvepI676cSnthDimlpmj9JEacrwuoc6DIynLLC20Xl2SIQsxRg/exec';
 const urlParams = new URLSearchParams(window.location.search);
-const MEMBER_ID = urlParams.get('id') || '';
+let MEMBER_ID = urlParams.get('id') || '';
+try{ if(MEMBER_ID){ localStorage.setItem('ob_member_id', MEMBER_ID); } else { MEMBER_ID = localStorage.getItem('ob_member_id') || ''; } }catch(e){}
 
 const BASICS = [
   {id:'kiso1', name:'基礎①', url:'https://youtu.be/gcrBsDfvkwU', vid:'gcrBsDfvkwU'},
@@ -608,7 +609,7 @@ window.onload = async () => {
     await loadFreeMonthInfo();
   } else {
     document.getElementById('member-name').textContent = 'ゲスト';
-    document.getElementById('member-grade').textContent = 'URLを確認してください';
+    document.getElementById('member-grade').textContent = '入会メールのURLを一度開いてください';
   }
 };
 
