@@ -2,462 +2,113 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="マイページ">
 <meta name="application-name" content="マイページ">
-<!-- ========== キャッシュ対策強化版（132名対応） ========== -->
+<meta name="theme-color" content="#DD0B1B">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="format-detection" content="telephone=no">
-<!-- ====================================================== -->
 <link rel="apple-touch-icon" href="icons/icon-192x192.png">
 <link rel="manifest" href="manifest.json">
-<title>one-BALANCE マイページ</title>
+<title>ONE-BALANCE マイページ</title>
 <style>
-:root{
-  --red:#DB444C;--red-dark:#C0392B;--red-light:#fff0f0;
-  --blue:#5BB9CD;--blue-dark:#4aa8bb;--blue-light:#e8f7fa;
-  --green:#27ae60;--orange:#E8621A;--gold:#F39C12;
-  --bg:#f5f5f7;--white:#ffffff;--text:#1c1c1e;--text2:#666;--text3:#bbb;
-  --radius:10px;--radius-lg:14px;
-}
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:430px;margin:0 auto;position:relative;overflow-x:hidden;}
-body.no-scroll{overflow:hidden;}
-.status-bar{background:var(--red-dark);height:44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px 6px;}
-.status-bar span{color:rgba(255,255,255,0.9);font-size:11px;font-weight:600;}
-.header{background:var(--red);padding:12px 14px 14px;}
-.header-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
-.logo-wrap{width:42px;height:42px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.15);overflow:hidden;}
-.header-title{font-size:17px;font-weight:800;color:white;letter-spacing:0.3px;}
-.header-gym{font-size:9px;color:rgba(255,255,255,0.75);letter-spacing:1.2px;margin-top:2px;}
-
-/* プロフィールバー：名前大きく（40-50代対応） */
-.profile-bar{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.28);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;}
-.profile-left .p-name{font-size:18px;font-weight:800;color:white;letter-spacing:0.5px;}
-.profile-left .p-sub{display:flex;align-items:center;gap:6px;margin-top:5px;}
-.p-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);}
-.p-grade-txt{font-size:11px;color:rgba(255,255,255,0.9);font-weight:600;}
-.p-stars{font-size:12px;color:#f39c12;letter-spacing:1px;}
-.profile-right{text-align:center;}
-.star-count{font-size:18px;color:#f39c12;line-height:1;}
-.star-max{font-size:8px;color:rgba(255,255,255,0.6);margin-top:2px;}
-
-.nav-wrap{background:var(--red);padding:5px 8px 6px;}
-.nav-divider{height:1px;background:rgba(255,255,255,0.18);margin:3px 0;}
-.nav-row{display:flex;gap:3px;}
-.tab-btn{flex:1;background:transparent;border-radius:20px;padding:6px 2px;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:background .15s;}
-.tab-btn.active{background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.4);}
-.tab-icon{width:18px;height:18px;opacity:0.65;flex-shrink:0;}
-.tab-btn.active .tab-icon{opacity:1;}
-.tab-txt{font-size:10px;font-weight:700;color:rgba(255,255,255,0.65);white-space:nowrap;letter-spacing:0.2px;}
-.tab-btn.active .tab-txt{color:white;}
-
-.content{display:none;padding:12px;}
-.content.active{display:block;}
-
-/* 【新規】使い方ガイドカード */
-.guide-card{background:linear-gradient(135deg,#fff8f8 0%,#fff0f0 100%);border:2px solid var(--red);border-radius:var(--radius-lg);padding:14px;margin-bottom:14px;position:relative;}
-.guide-card::before{content:"📖 はじめての方へ";position:absolute;top:-12px;left:14px;background:var(--red);color:white;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:0.3px;}
-.guide-title{font-size:13px;font-weight:800;color:var(--red);margin-bottom:8px;margin-top:4px;}
-.guide-list{display:flex;flex-direction:column;gap:6px;}
-.guide-item{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.5;color:var(--text);}
-.guide-num{background:var(--red);color:white;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;margin-top:1px;}
-
-/* 達成メーター：大幅強化 */
-.progress-hero{background:var(--white);border-radius:16px;padding:18px 16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(219,68,76,0.08);}
-.progress-hero-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;}
-.progress-label{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:0.5px;}
-.progress-label-big{font-size:14px;font-weight:800;color:var(--text);margin-top:2px;}
-.progress-num-wrap{text-align:right;}
-.progress-num{font-size:44px;font-weight:900;color:var(--red);line-height:1;letter-spacing:-2px;}
-.progress-num span{font-size:16px;color:var(--text3);font-weight:600;}
-.progress-bar-outer{background:#f0f0f0;border-radius:20px;height:16px;overflow:hidden;position:relative;box-shadow:inset 0 1px 3px rgba(0,0,0,0.08);}
-.progress-bar-fill{background:linear-gradient(90deg,#27ae60 0%,#5BB9CD 100%);height:100%;border-radius:20px;transition:width 0.8s ease;position:relative;}
-.progress-bar-fill::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.3) 50%,transparent 100%);animation:shimmer 2s infinite;}
-@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
-.progress-bar-target{position:absolute;right:25%;top:-3px;bottom:-3px;width:3px;background:var(--red);border-radius:2px;}
-.progress-bar-target::after{content:"合格ライン";position:absolute;top:-18px;right:-24px;font-size:9px;color:var(--red);font-weight:800;white-space:nowrap;}
-.progress-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
-.progress-status{font-size:12px;font-weight:700;color:var(--blue);}
-.progress-pct{font-size:14px;font-weight:900;color:var(--red);}
-
-/* ステータスボタン説明 */
-.status-guide{background:var(--white);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:14px;border-left:4px solid var(--orange);}
-.status-guide-title{font-size:12px;font-weight:800;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:6px;}
-.status-guide-title::before{content:"💡";}
-.status-guide-items{display:flex;flex-direction:column;gap:6px;}
-.status-guide-item{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text2);}
-.status-tag{padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;color:white;flex-shrink:0;min-width:52px;text-align:center;}
-.status-tag.mi{background:#DB444C;}
-.status-tag.cha{background:#5BB9CD;}
-.status-tag.go{background:#27ae60;}
-.status-note{background:#fffbf0;border:1px solid #F39C12;border-radius:8px;padding:7px 10px;margin-top:8px;font-size:11px;color:#8B6914;display:flex;align-items:center;gap:6px;font-weight:600;}
-.status-note::before{content:"⚠️";flex-shrink:0;}
-
-/* セクション：色分けで強化 */
-.section-basics{background:var(--blue-light);border:2px solid var(--blue);border-radius:var(--radius-lg);padding:14px;margin-bottom:14px;}
-.section-curriculum{background:var(--red-light);border:2px solid var(--red);border-radius:var(--radius-lg);padding:14px;margin-bottom:14px;}
-.sec-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
-.sec-header-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:800;flex-shrink:0;}
-.section-basics .sec-header-icon{background:var(--blue);}
-.section-curriculum .sec-header-icon{background:var(--red);}
-.sec-title{font-size:16px;font-weight:900;letter-spacing:0.3px;}
-.section-basics .sec-title{color:var(--blue-dark);}
-.section-curriculum .sec-title{color:var(--red-dark);}
-.sec-subtitle{font-size:10px;color:var(--text2);margin-top:2px;}
-
-/* タブイントロ（グレード/技術/体重/コミュニティ用説明カード） */
-.tab-intro{background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);color:white;border-radius:var(--radius-lg);padding:16px;margin-bottom:14px;position:relative;overflow:hidden;}
-.tab-intro.blue{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%);}
-.tab-intro.gold{background:linear-gradient(135deg,#F39C12 0%,#E8621A 100%);}
-.tab-intro::after{content:"";position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(255,255,255,0.1);border-radius:50%;}
-.tab-intro-icon{font-size:26px;margin-bottom:6px;position:relative;z-index:2;}
-.tab-intro-title{font-size:15px;font-weight:900;margin-bottom:6px;position:relative;z-index:2;}
-.tab-intro-desc{font-size:12px;line-height:1.6;opacity:0.97;position:relative;z-index:2;}
-
-.ci-list{display:flex;flex-direction:column;gap:8px;}
-.ci{background:var(--white);border-radius:var(--radius-lg);padding:10px 12px;display:flex;align-items:flex-start;gap:10px;margin-bottom:1px;}
-.ci.watched{border-left:4px solid var(--blue);}
-.ci.unwatched{border-left:4px solid #eee;}
-.ci.done{border-left:4px solid var(--green);}
-.ci.trying{border-left:4px solid var(--blue);}
-.ci.none{border-left:4px solid #eee;}
-.ci-thumb{width:120px;height:90px;border-radius:8px;flex-shrink:0;overflow:hidden;background:#f0eded;display:flex;align-items:center;justify-content:center;cursor:pointer;}
-.ci-thumb img{width:100%;height:100%;object-fit:cover;}
-.ci-play{width:16px;height:16px;}
-.ci-info{flex:1;min-width:0;}
-.ci-num{font-size:9px;color:var(--text3);margin-bottom:2px;}
-.ci-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;}
-.grade-list{display:flex;flex-direction:column;gap:4px;}
-.grade-item{background:var(--white);border-radius:var(--radius);padding:8px 10px;display:flex;align-items:center;gap:8px;}
-.grade-item.current{background:#EBF8FF;border:1.5px solid var(--blue);}
-.grade-item.locked{opacity:0.28;}
-.grade-item.passed{opacity:0.55;}
-.grade-medal{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.grade-info{flex:1;}
-.grade-name{font-size:14px;font-weight:700;}
-.grade-desc{font-size:11px;color:var(--text2);margin-top:2px;}
-.grade-badge{font-size:11px;font-weight:700;flex-shrink:0;}
-.weight-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
-.weight-card{background:var(--white);border-radius:var(--radius-lg);padding:12px;text-align:center;}
-.weight-label{font-size:8px;color:var(--text2);margin-bottom:3px;}
-.weight-num{font-size:28px;font-weight:900;line-height:1;}
-.weight-num span{font-size:11px;font-weight:400;color:var(--text2);}
-.weight-sub{font-size:8px;margin-top:3px;font-weight:700;}
-.weight-chart-card{background:var(--white);border-radius:var(--radius-lg);padding:12px;margin-bottom:10px;}
-.weight-chart-label{font-size:8px;font-weight:700;color:var(--text2);margin-bottom:8px;}
-.weight-btn{width:100%;background:var(--red);color:white;border:none;border-radius:var(--radius);padding:13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:10px;}
-.weight-history{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;}
-.history-row{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;border-bottom:1px solid #f5f5f5;}
-.history-row:last-child{border-bottom:none;}
-.history-date{font-size:10px;color:var(--text2);}
-.history-w{font-size:13px;font-weight:700;color:var(--text);}
-.history-diff{font-size:9px;font-weight:700;}
-
-/* 体重タブのプライバシーカード強化 */
-.privacy-card{background:linear-gradient(135deg,#e8f5ff 0%,#f0f7ff 100%);border:2px solid #4a90e2;border-radius:var(--radius-lg);padding:14px;margin-bottom:14px;}
-.privacy-title{font-size:13px;font-weight:800;color:#2c5aa0;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
-.privacy-title::before{content:"🔒";font-size:18px;}
-.privacy-desc{font-size:11px;color:#4a6b9c;line-height:1.6;font-weight:500;}
-.privacy-highlight{background:#fff3cd;padding:2px 6px;border-radius:4px;font-weight:800;color:#856404;}
-
-.badge-section{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
-.badge-card{background:var(--white);border-radius:var(--radius-lg);padding:12px 14px;display:flex;align-items:center;gap:12px;border:1.5px solid #f0f0f0;}
-.badge-card.earned{border-color:var(--red);background:#fff8f8;}
-.badge-card.locked-badge{opacity:0.55;background:#fafafa;}
-.badge-icon{width:36px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.badge-name{font-size:13px;font-weight:700;color:var(--text);}
-.badge-desc{font-size:11px;color:var(--text2);margin-top:3px;}
-.badge-chevron{flex-shrink:0;opacity:0.3;}
-.tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
-.tech-item{background:var(--white);border-radius:8px;padding:8px 9px;display:flex;align-items:center;gap:5px;cursor:pointer;}
-.tech-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
-.tech-name{font-size:12px;font-weight:700;}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center;}
-.modal-overlay.open{display:flex;}
-.modal{background:white;border-radius:20px 20px 0 0;width:100%;max-width:430px;padding:20px;animation:slideUp .25s ease;}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.modal-title{font-size:16px;font-weight:800;color:var(--text);margin-bottom:16px;text-align:center;}
-.weight-input-wrap{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;}
-.weight-input{font-size:40px;font-weight:900;color:var(--red);width:120px;border:none;border-bottom:3px solid var(--red);text-align:center;outline:none;background:transparent;font-family:inherit;}
-.weight-unit{font-size:20px;color:var(--text2);}
-.modal-btn{width:100%;background:var(--red);color:white;border:none;border-radius:var(--radius);padding:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px;}
-.modal-cancel{width:100%;background:#f0f0f0;color:var(--text2);border:none;border-radius:var(--radius);padding:12px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
-.loading{text-align:center;padding:40px 20px;color:var(--text2);}
-.spin{width:28px;height:28px;border:3px solid #f0f0f0;border-top-color:var(--red);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px;}
-@keyframes spin{to{transform:rotate(360deg)}}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1c1c1e;color:white;padding:10px 22px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;transition:transform .25s ease;pointer-events:none;white-space:nowrap;}
-.toast.show{transform:translateX(-50%) translateY(0);}
-.comm-card{background:var(--white);border-radius:var(--radius-lg);padding:20px;text-align:center;margin-bottom:10px;}
-.comm-icon{width:56px;height:56px;border-radius:50%;background:#1877F2;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;}
-.comm-title{font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;}
-.comm-desc{font-size:11px;color:var(--text2);line-height:1.6;margin-bottom:16px;}
-.comm-btn{display:block;width:100%;background:#1877F2;color:white;border:none;border-radius:var(--radius);padding:13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;}
-
-/* ========== 無料月表示用 ========== */
-.free-month-banner{background:linear-gradient(135deg,var(--blue) 0%,#4a9fb3 100%);color:#fff;border-radius:12px;padding:14px;margin:10px 0;text-align:center;box-shadow:0 4px 12px rgba(91,185,205,.25)}
-.free-month-banner .fm-label{font-size:10px;opacity:.9;font-weight:700;letter-spacing:.1em;margin-bottom:4px}
-.free-month-banner .fm-main{font-size:16px;font-weight:800;margin:4px 0}
-.free-month-banner .fm-sub{font-size:11px;opacity:.95;margin-top:4px}
-
-#link-ov{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:rgba(11,27,51,.92);align-items:center;justify-content:center;padding:16px;font-family:Helvetica,Arial,sans-serif}
+:root{--r:#DD0B1B;--k:#111;--g:#C8A02E;--gd:#8A6A12;--gl:#FBF3D9;--bg:#fff}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Helvetica,Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:#fff;color:var(--k);min-height:100vh;overflow-x:hidden;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto}
+.hd{background:linear-gradient(160deg,#FF3B4A 0%,#DD0B1B 45%,#9E0612 100%);padding-top:env(safe-area-inset-top)}
+.top{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:0 auto}
+.top img{height:38px;background:#fff;border-radius:6px;padding:3px 8px;display:block}
+.top b{color:#fff;font-style:italic;letter-spacing:.12em;font-size:13px}
+.hero{padding:4px 16px 44px;max-width:720px;margin:0 auto}
+.hero small{color:#fff;opacity:.85;letter-spacing:.2em;font-size:10px;font-weight:700}
+.card{background:#fff;border:2px solid var(--k);box-shadow:6px 6px 0 var(--r);padding:16px;margin:-30px 16px 0;position:relative}
+.name{font-size:22px;font-weight:800;word-break:break-all}
+.lvrow{display:flex;align-items:center;gap:14px;margin-top:12px}
+.ring{flex:none;width:84px;height:84px;border-radius:50%;border:4px solid var(--g);background:radial-gradient(circle at 30% 25%,#FFF6D2 0%,#F1D98A 45%,#C8A02E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--g)}
+.ring i{font-size:11px;font-style:italic;font-weight:800;color:var(--gd);letter-spacing:.1em}
+.ring b{font-size:34px;font-style:italic;color:#B5000F;line-height:1}
+.next{font-size:13px;line-height:1.7;font-weight:700}
+.next em{font-style:normal;color:var(--gd);background:var(--gl);padding:1px 6px;border-radius:4px;display:inline-block}
+.gline{height:4px;background:linear-gradient(90deg,#8A6A12,#F1D98A 40%,#C8A02E 60%,#8A6A12);margin:14px 0}
+.note{font-size:12px;font-weight:700;color:#555}
+.sec{margin:26px 16px 0}
+.h{font-size:20px;font-style:italic;font-weight:800;border-left:6px solid;border-image:linear-gradient(#F1D98A,#8A6A12) 1;padding-left:10px;margin-bottom:12px}
+.type{border:2px solid var(--k);background:linear-gradient(135deg,#FFFBEA 0%,#F6E6A8 100%);padding:14px}
+.type .lab{font-size:11px;color:var(--gd);font-weight:800;letter-spacing:.15em}
+.type .nm{font-size:28px;font-style:italic;font-weight:800;margin:2px 0}
+.type p{font-size:13px;font-weight:700;line-height:1.6}
+.btn{display:block;text-align:center;background:linear-gradient(180deg,#FF3B4A,#C00010);color:#fff;font-weight:800;padding:13px;border:3px solid var(--k);margin-top:10px;font-size:14px;text-decoration:none}
+.lv{display:flex;align-items:center;border:2px solid var(--k);margin-bottom:8px;padding:12px;background:linear-gradient(90deg,#fff 70%,#FAF6E8)}
+.lv.ok{background:linear-gradient(90deg,#fff 40%,#F8EBBB)}
+.lv .n{flex:none;font-style:italic;font-weight:800;color:var(--r);width:56px;font-size:16px}
+.lv .t{flex:1;font-weight:700;font-size:15px;line-height:1.4}
+.lv .o{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #ccc;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.lv.ok .o{background:linear-gradient(135deg,#F9E7A0,#C8A02E 60%,#8A6A12);border-color:var(--gd);font-size:18px}
+.lv.now{border-color:var(--r);box-shadow:4px 4px 0 var(--r)}
+.lv.now .t:after{content:"次はここ";margin-left:8px;font-size:10px;background:var(--r);color:#fff;padding:2px 7px;border-radius:10px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.grid a{border:2px solid var(--k);padding:13px 10px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;background:linear-gradient(135deg,#fff 55%,#F8EBBB);color:var(--k);text-decoration:none}
+.grid a:after{content:"\25B6";color:var(--g);font-size:12px}
+.more{text-align:center;font-weight:800;font-size:13px;color:var(--gd);margin-top:12px;padding:8px;cursor:pointer}
+.tb{display:block;margin-top:14px;text-align:center;padding:12px;border:2px solid var(--k);font-weight:800;font-size:14px;color:var(--k);text-decoration:none}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:720px;bottom:0;display:flex;background:linear-gradient(180deg,#2A2A2A,#000);padding-bottom:env(safe-area-inset-bottom);z-index:50}
+.tabs button{flex:1;border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:12px;letter-spacing:.1em;padding:14px 0}
+.tabs button.on{background:linear-gradient(180deg,#FF3B4A,#B5000F)}
+.tabs button.on:after{content:"";display:block;height:3px;background:var(--g);margin:5px 24px 0}
+.pane{display:none}.pane.on{display:block}
+.free-month-banner{background:linear-gradient(135deg,#FFF6D2,#F1D98A);border:2px solid var(--k);color:var(--k);padding:12px;margin:16px 16px 0;text-align:center}
+.free-month-banner .fm-label{font-size:11px;font-weight:800;color:var(--gd);letter-spacing:.1em}
+.free-month-banner .fm-main{font-size:20px;font-weight:800;margin:4px 0;color:#B5000F}
+.free-month-banner .fm-sub{font-size:11px;font-weight:700}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:10px 22px;border-radius:20px;font-size:13px;font-weight:600;z-index:999;transition:transform .3s;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+#link-ov{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:rgba(11,27,51,.92);align-items:center;justify-content:center;padding:16px}
 #link-ov .lb{background:#fff;border-radius:16px;padding:24px 20px;width:100%;max-width:380px}
-#link-ov h2{font-size:20px;margin:0 0 6px;color:#0B1B33}
+#link-ov h2{font-size:20px;margin:0 0 6px;color:#111}
 #link-ov p{font-size:13px;color:#555;margin:0 0 14px;line-height:1.6}
-#link-ov label{display:block;font-size:12px;font-weight:700;color:#0B1B33;margin:10px 0 4px}
-#link-ov input{width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #ccc;border-radius:10px;font-family:inherit}
-#link-ov button{width:100%;margin-top:16px;padding:14px;font-size:16px;font-weight:700;color:#fff;background:#DB444C;border:0;border-radius:10px;font-family:inherit}
+#link-ov label{display:block;font-size:12px;font-weight:700;color:#111;margin:10px 0 4px}
+#link-ov input{width:100%;font-size:16px;padding:12px;border:1px solid #ccc;border-radius:10px;font-family:inherit}
+#link-ov button{width:100%;margin-top:16px;padding:14px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(180deg,#FF3B4A,#C00010);border:0;border-radius:10px;font-family:inherit}
 #link-ov button:disabled{opacity:.6}
-#link-msg{color:#DB444C;font-size:13px;margin-top:10px;min-height:18px}
+#link-msg{color:#DD0B1B;font-size:13px;margin-top:10px;min-height:18px}
 </style>
 </head>
 <body>
+<div class="hd">
+  <div class="top"><img src="logo.webp" onerror="this.onerror=null;this.src='logo.jpg'" alt="ONE-BALANCE BOXING GYM"><b>MY PAGE</b></div>
+  <div class="hero"><small>ONE-BALANCE ORIGINAL</small></div>
+</div>
+<div class="wrap">
+<div class="card">
+  <div class="name" id="member-name">読み込み中...</div>
+  <div class="lvrow"><div class="ring"><i>YOUR LV.</i><b id="lv-num">-</b></div>
+  <div class="next"><span id="lv-line">&nbsp;</span><br><span id="lv-next"></span></div></div>
+  <div class="gline"></div>
+  <div class="note" id="member-grade">○はトレーナーがつけます。できたら教えてね</div>
+</div>
+<div id="free-month-info" style="display:none"></div>
 
-<div class="status-bar">
-  <span id="clock">9:41</span>
-  <span>100%</span>
+<div class="pane on" id="pane-lv">
+  <div class="sec"><div class="h">あなたのタイプ</div><div id="type-box"></div></div>
+  <div class="sec"><div class="h">Lv.一覧</div><div id="lv-list"></div>
+    <a class="tb" href="https://onebalanceyume-beep.github.io/textbook/textbook.html">📖 ボクシング教科書を開く</a></div>
+</div>
+<div class="pane" id="pane-tech">
+  <div class="sec"><div class="h">技術ノート</div>
+    <div class="note" style="margin-bottom:10px">見たい技をタップ → 動画が開きます</div>
+    <div class="grid" id="tech-grid"></div>
+    <div class="more" id="tech-more" onclick="toggleTech()">すべての技を見る（22種類） ▶</div></div>
+</div>
 </div>
 
-<div class="header">
-  <div class="header-top">
-    <div class="logo-wrap">
-      <img src="icons/icon-192x192.png" width="42" height="42" style="object-fit:cover;border-radius:50%;">
-    </div>
-    <div>
-      <div class="header-title" id="page-title">マイページ</div>
-      <div class="header-gym">one-BALANCE BOXING GYM</div>
-    </div>
-  </div>
-  <div class="profile-bar">
-    <div class="profile-left">
-      <div class="p-name" id="member-name">読み込み中...</div>
-      <div class="p-sub">
-        <div class="p-dot"></div>
-        <span class="p-grade-txt" id="member-grade">-</span>
-        <span class="p-stars" id="member-stars"></span>
-        <span id="badge-icons" style="display:flex;gap:2px;align-items:center;"></span>
-      </div>
-    </div>
-    <div class="profile-right">
-      <div class="star-count" id="star-count">-</div>
-      <div class="star-max">/ 5 MAX</div>
-    </div>
-  </div>
-</div>
-
-<div class="nav-wrap">
-  <div class="nav-row">
-    <button class="tab-btn active" onclick="sw('curriculum',this,'マイページ')" data-tab="curriculum">
-      <svg class="tab-icon" viewBox="0 0 18 18" fill="none">
-        <rect x="1.5" y="1.5" width="15" height="15" rx="3" stroke="currentColor" stroke-width="1.4"/>
-        <path d="M5 8.5 L7.5 11 L13 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M5 13.5 h8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-      </svg>
-      <span class="tab-txt">Lv.</span>
-    </button>
-    <button class="tab-btn" onclick="sw('grade',this,'バッジ')" data-tab="grade">
-      <svg class="tab-icon" viewBox="0 0 18 18" fill="none">
-        <circle cx="9" cy="12" r="5.5" stroke="currentColor" stroke-width="1.4"/>
-        <path d="M5.5 7 L9 3.5 L12.5 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M6 7 L5.6 7 L5.6 11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
-        <path d="M12 7 L12.4 7 L12.4 11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.5"/>
-      </svg>
-      <span class="tab-txt">バッジ</span>
-    </button>
-    <button class="tab-btn" onclick="sw('weight',this,'体重管理')" data-tab="weight">
-      <svg class="tab-icon" viewBox="0 0 18 18" fill="none">
-        <path d="M2.5 15 Q9 5.5 15.5 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="9" cy="9.5" r="2" fill="currentColor" opacity="0.25"/>
-        <circle cx="9" cy="9.5" r="1.1" fill="currentColor"/>
-        <path d="M2 15 h14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.25"/>
-      </svg>
-      <span class="tab-txt">体重</span>
-    </button>
-  </div>
-  <div class="nav-divider"></div>
-  <div class="nav-row">
-    <button class="tab-btn" onclick="sw('tech',this,'技術ノート')" data-tab="tech">
-      <svg class="tab-icon" viewBox="0 0 18 18" fill="none">
-        <path d="M2 4.5 h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M2 8.5 h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M2 12.5 h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M13 7.5 L16.5 10 L13 12.5 Z" fill="currentColor" opacity="0.9"/>
-      </svg>
-      <span class="tab-txt">技術ノート</span>
-    </button>
-    <button class="tab-btn" onclick="sw('community',this,'コミュニティ')" data-tab="community">
-      <svg class="tab-icon" viewBox="0 0 18 18" fill="none">
-        <path d="M2 3.5 Q2 2 3.5 2 L14.5 2 Q16 2 16 3.5 L16 10.5 Q16 12 14.5 12 L10.5 12 L9 14.5 L9 12 L3.5 12 Q2 12 2 10.5 Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" fill="rgba(255,255,255,0.12)"/>
-        <circle cx="6.5" cy="7" r="1.1" fill="currentColor" opacity="0.9"/>
-        <circle cx="9" cy="7" r="1.1" fill="currentColor" opacity="0.9"/>
-        <circle cx="11.5" cy="7" r="1.1" fill="currentColor" opacity="0.9"/>
-      </svg>
-      <span class="tab-txt">コミュニティ</span>
-    </button>
-  </div>
-</div>
-
-<!-- カリキュラム -->
-<div class="content active" id="tab-curriculum">
-  <div id="free-month-info" style="display:none"></div>
-
-  <!-- Lv.進捗（見るだけ。○はトレーナーがつけます） -->
-  <div style="background:#fff;border:2px solid var(--red);border-radius:14px;padding:12px;margin-bottom:14px;">
-    <div style="font-weight:900;font-size:14px;margin-bottom:2px;">できたかどうかは、この4つで見ます</div>
-    <div style="font-size:11px;color:#666;margin-bottom:8px;">スピードは求めません。ゆっくりでOKです。</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;font-weight:800;">
-      <div style="background:#fff0f0;border-radius:10px;padding:8px;">① 構え<div style="font-size:10px;font-weight:600;color:#666;">足幅・ガードの高さ</div></div>
-      <div style="background:#fff0f0;border-radius:10px;padding:8px;">② 角度<div style="font-size:10px;font-weight:600;color:#666;">パンチの向き</div></div>
-      <div style="background:#fff0f0;border-radius:10px;padding:8px;">③ 軌道<div style="font-size:10px;font-weight:600;color:#666;">まっすぐ・肘が開かない</div></div>
-      <div style="background:#fff0f0;border-radius:10px;padding:8px;">④ スムーズさ<div style="font-size:10px;font-weight:600;color:#666;">打って、ガードに戻る</div></div>
-    </div>
-  </div>
-  <div class="progress-hero">
-    <div class="progress-hero-top">
-      <div>
-        <div class="progress-label">YOUR LEVEL</div>
-        <div class="progress-label-big" id="lv-title">あなたのLv.</div>
-      </div>
-      <div class="progress-num-wrap">
-        <div class="progress-num" id="prog-count">0<span>/10</span></div>
-      </div>
-    </div>
-    <div class="progress-bar-outer">
-      <div class="progress-bar-fill" id="prog-fill" style="width:0%"></div>
-    </div>
-    <div class="progress-bottom">
-      <div class="progress-status" id="prog-sub">読み込み中...</div>
-      <div class="progress-pct" id="prog-pct">0%</div>
-    </div>
-  </div>
-  <div class="section-curriculum">
-    <div class="sec-header">
-      <div class="sec-header-icon">○</div>
-      <div>
-        <div class="sec-title">Lv.一覧</div>
-        <div class="sec-subtitle">○はトレーナーがつけます。できたら教えてね</div>
-      </div>
-    </div>
-    <div id="lv-list"></div>
-    <a href="https://onebalanceyume-beep.github.io/textbook/textbook.html" target="_blank" rel="noopener" style="display:block;margin-top:10px;text-align:center;padding:12px;border-radius:12px;background:#fff;border:2px solid var(--red);color:var(--red-dark);font-weight:800;font-size:14px;text-decoration:none;">📖 ボクシング教科書を開く</a>
-  </div>
-
-  <!-- 基礎・準備セクション（青枠） -->
-  <div class="section-basics">
-    <div class="sec-header">
-      <div class="sec-header-icon">①</div>
-      <div>
-        <div class="sec-title">基礎・準備</div>
-        <div class="sec-subtitle">まずはこちらを見ておこう</div>
-      </div>
-    </div>
-    <div class="ci-list" id="basics-list"></div>
-  </div>
-
-</div>
-
-<!-- グレード -->
-<div class="content" id="tab-grade">
-  <div class="card" style="background:var(--white);border-radius:var(--radius-lg);padding:13px;">
-    <div style="font-size:11px;font-weight:800;color:var(--text2);letter-spacing:0.5px;margin-bottom:10px;">マイスターバッジ</div>
-    <div class="badge-section" id="badge-list-grade"></div>
-  </div>
-</div>
-
-<!-- 体重 -->
-<div class="content" id="tab-weight">
-  <!-- 【強化】プライバシー説明 -->
-  <div class="privacy-card">
-    <div class="privacy-title">体重管理について</div>
-    <div class="privacy-desc">
-      このページの体重データは<span class="privacy-highlight">あなた本人しか見られません</span>。<br>
-      トレーナーや他の会員からも<span class="privacy-highlight">見ることはできません</span>。<br>
-      安心して日々の体重を記録し、目標達成を目指しましょう！
-    </div>
-  </div>
-
-  <div class="weight-grid">
-    <div class="weight-card">
-      <div class="weight-label">現在の体重</div>
-      <div class="weight-num" style="color:var(--red);" id="cur-weight">-<span>kg</span></div>
-      <div class="weight-sub" style="color:var(--text2);" id="cur-weight-date">-</div>
-    </div>
-    <div class="weight-card">
-      <div class="weight-label">目標体重</div>
-      <div class="weight-num" style="color:var(--blue);" id="goal-weight">-<span>kg</span></div>
-      <div class="weight-sub" style="color:var(--red);" id="weight-diff">-</div>
-      <button onclick="openGoalModal()" style="margin-top:6px;font-size:9px;padding:3px 10px;border-radius:6px;background:var(--blue);color:white;border:none;cursor:pointer;font-family:inherit;font-weight:700;">目標を設定</button>
-    </div>
-  </div>
-  <div class="weight-chart-card">
-    <div class="weight-chart-label">体重の推移</div>
-    <svg id="weight-chart" viewBox="0 0 300 80" style="width:100%;height:80px;"></svg>
-  </div>
-  <button class="weight-btn" onclick="openWeightModal()">＋ 今日の体重を記録する</button>
-  <div class="weight-history" id="weight-history"></div>
-</div>
-
-<!-- 技術ノート -->
-<div class="content" id="tab-tech">
-  <!-- 【新規】タブ説明 -->
-  <div class="tab-intro blue">
-    <div class="tab-intro-icon">📚</div>
-    <div class="tab-intro-title">技術ノートとは？</div>
-    <div class="tab-intro-desc">
-      ボクシング技術を分野ごとに学べる動画集です。<br>
-      <strong>マイスターバッジ</strong>はトレーナーから付与されると、マイページに表示され、文字がはっきり見えるようになります。<br>
-      下のカテゴリをタップして動画を見よう！
-    </div>
-  </div>
-
-  <div style="font-size:11px;font-weight:800;color:var(--text2);letter-spacing:0.5px;margin-bottom:8px;">マイスターバッジ</div>
-  <div class="badge-section" id="badge-list-tech"></div>
-  <div style="font-size:11px;font-weight:800;color:var(--text2);letter-spacing:0.5px;margin:10px 0 8px;">技術カテゴリ一覧</div>
-  <div class="tech-grid" id="tech-grid"></div>
-</div>
-
-<!-- コミュニティ -->
-<div class="content" id="tab-community">
-  <!-- 【新規】タブ説明 -->
-  <div class="tab-intro gold">
-    <div class="tab-intro-icon">👥</div>
-    <div class="tab-intro-title">コミュニティに参加しよう</div>
-    <div class="tab-intro-desc">
-      メンバー同士でトレーニングの成果や日々の気づきをシェアできます。<br>
-      仲間と一緒に頑張れば、モチベーションがグッと上がります！
-    </div>
-  </div>
-
-  <div class="comm-card">
-    <div class="comm-icon">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
-        <path d="M16 2C8.27 2 2 8.07 2 15.56c0 4.2 1.98 7.95 5.08 10.44V30l4.56-2.5c1.22.34 2.51.52 3.86.52 7.73 0 14-6.07 14-13.56C30 8.07 23.73 2 16 2z"/>
-        <path d="M17.4 19.9l-3.54-3.77-6.92 3.77 7.61-8.08 3.63 3.77 6.83-3.77-7.61 8.08z" fill="#1877F2"/>
-      </svg>
-    </div>
-    <div class="comm-title">one-BALANCE コミュニティ</div>
-    <div class="comm-desc">メンバー同士でトレーニングの成果を共有しよう！<br>モチベーションアップに繋がります。</div>
-    <a href="https://fb.me/g/7RMcsXxDy/045c9UWq" target="_blank" class="comm-btn">Facebookグループを開く</a>
-  </div>
-</div>
-
-<!-- 体重入力モーダル -->
-<div class="modal-overlay" id="weight-modal" onclick="handleModalClick(event)">
-  <div class="modal">
-    <div class="modal-title">今日の体重を入力</div>
-    <div class="weight-input-wrap">
-      <input type="number" class="weight-input" id="weight-input" placeholder="72" step="0.1" min="30" max="200">
-      <span class="weight-unit">kg</span>
-    </div>
-    <button class="modal-btn" onclick="saveWeight()">記録する</button>
-    <button class="modal-cancel" onclick="closeWeightModal()">キャンセル</button>
-  </div>
-</div>
-
+<div class="tabs"><button class="on" id="tb-lv" onclick="sw('lv')">Lv.</button><button id="tb-tech" onclick="sw('tech')">技術ノート</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -494,55 +145,13 @@ body.no-scroll{overflow:hidden;}
   });
 })();
 
-/* ====================================================================
-   本体コード
-   ==================================================================== */
-const GAS_URL = localStorage.getItem('gasUrl') || 'https://script.google.com/macros/s/AKfycbxF3UNSs89H6xC_BbcSVvepI676cSnthDimlpmj9JEacrwuoc6DIynLLC20Xl2SIQsxRg/exec';
-const GAS1_URL = 'https://script.google.com/macros/s/AKfycbxF3UNSs89H6xC_BbcSVvepI676cSnthDimlpmj9JEacrwuoc6DIynLLC20Xl2SIQsxRg/exec';
+
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbxF3UNSs89H6xC_BbcSVvepI676cSnthDimlpmj9JEacrwuoc6DIynLLC20Xl2SIQsxRg/exec';
+const GAS1_URL = GAS_URL;
 const urlParams = new URLSearchParams(window.location.search);
 let MEMBER_ID = urlParams.get('id') || '';
 try{ if(MEMBER_ID){ localStorage.setItem('ob_member_id', MEMBER_ID); } else { MEMBER_ID = localStorage.getItem('ob_member_id') || ''; } }catch(e){}
 
-const BASICS = [
-  {id:'kiso1', name:'基礎①', url:'https://youtu.be/gcrBsDfvkwU', vid:'gcrBsDfvkwU'},
-  {id:'kiso2', name:'基礎②', url:'https://youtu.be/ePguwF6JBpE', vid:'ePguwF6JBpE'},
-  {id:'kiso3', name:'基礎③', url:'https://youtu.be/ghAKBQ7wSO4', vid:'ghAKBQ7wSO4'},
-  {id:'bandage_l', name:'バンテージ(左)', url:'https://youtu.be/WEgGZ0UMREc', vid:'WEgGZ0UMREc'},
-  {id:'bandage_r', name:'バンテージ(右)', url:'https://youtu.be/YdnXelJPqSo', vid:'YdnXelJPqSo'},
-];
-const CURRICULUM = [
-  {id:'jab', num:'①', name:'ジャブ', url:'https://youtu.be/Aqvc5L3u1so', vid:'Aqvc5L3u1so'},
-  {id:'onetwo', num:'②', name:'ワンツー', url:'https://youtu.be/KNTLVDEeVvk', vid:'KNTLVDEeVvk'},
-  {id:'hook', num:'③', name:'フック', url:'https://youtu.be/qi6s86i6qL8', vid:'qi6s86i6qL8'},
-  {id:'onetwostep', num:'④', name:'ワンツーステップ', url:'https://youtu.be/bnpVJzqOsKI', vid:'bnpVJzqOsKI'},
-  {id:'upper', num:'⑤', name:'アッパー', url:'https://youtu.be/wmzNv_7lhA0', vid:'wmzNv_7lhA0'},
-  {id:'sandbag', num:'⑥', name:'サンドバック', url:'https://youtu.be/JljZti__-WI', vid:'JljZti__-WI'},
-  {id:'guard', num:'⑦', name:'パンチ時のガード', url:'https://youtu.be/2Aeqn0akajs', vid:'2Aeqn0akajs'},
-  {id:'simstep', num:'⑧', name:'同時ステップ', url:'https://youtu.be/AY_WR3gSufo', vid:'AY_WR3gSufo'},
-  {id:'randshadow', num:'⑨', name:'ランダムシャドー', url:'https://youtu.be/Ja6mVvvPV4w', vid:'Ja6mVvvPV4w'},
-  {id:'bodyupper', num:'⑩', name:'ボディアッパー', url:'https://youtu.be/w9cjTuBFxJ4', vid:'w9cjTuBFxJ4'},
-  {id:'ball', num:'⑪', name:'ボール', url:'https://youtu.be/KlVk1NwJwT4', vid:'KlVk1NwJwT4'},
-  {id:'bodyjab', num:'⑫', name:'ボディジャブ&ストレート', url:'https://youtu.be/lM6bNATSsAs', vid:'lM6bNATSsAs'},
-  {id:'rope1', num:'⑬', name:'ロープ Level.1', url:'https://youtu.be/WPROg0dUmsU', vid:'WPROg0dUmsU'},
-  {id:'rope2', num:'⑭', name:'ロープ Level.2', url:'https://youtu.be/WPROg0dUmsU', vid:'WPROg0dUmsU'},
-  {id:'rope3', num:'⑮', name:'ロープ Level.3', url:'https://youtu.be/WPROg0dUmsU', vid:'WPROg0dUmsU'},
-  {id:'rope4', num:'⑯', name:'ロープ Level.4', url:'https://youtu.be/WPROg0dUmsU', vid:'WPROg0dUmsU'},
-];
-const GRADES = [
-  {name:'ホワイト前',  desc:'初期状態',                       color:'#bdc3c7', bg:'#f8f9fa'},
-  {name:'ホワイト',    desc:'カリキュラム75%以上合格',         color:'#95a5a6', bg:'#f0f0f0'},
-  {name:'グリーン',    desc:'守る基礎技術',                    color:'#27ae60', bg:'#eafaf1'},
-  {name:'ブルー',      desc:'マスボクシングができること',       color:'#5BB9CD', bg:'#EBF8FF'},
-  {name:'オレンジ',    desc:'当てマスボクシングができること',   color:'#e67e22', bg:'#fff3e0'},
-  {name:'レッド',      desc:'スパーリングができること',         color:'#e74c3c', bg:'#fdecea'},
-  {name:'ゴールド',    desc:'ボクシングを理解してスパーリング', color:'#f39c12', bg:'#fef9e7'},
-];
-const BADGES = [
-  {name:'ディフェンスマイスター', desc:'守備力の動画一覧', stars:'⭐', url:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX1DGpbcr2Prh4lUOuhXp5KJ', color:'#DB444C', bg:'#fff0f0'},
-  {name:'ステップマイスター', desc:'フットワーク動画一覧', stars:'⭐', url:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0AWS33RDigJTACi6Dfu-XO', color:'#5BB9CD', bg:'#e8f7fa'},
-  {name:'カウンターマイスター', desc:'カウンター動画一覧', stars:'⭐', url:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX0hbU1jPJxY_ifrFwU-_oVa', color:'#E8621A', bg:'#fff3ec'},
-  {name:'ベーシックマイスター', desc:'総合基礎動画一覧（最上位）', stars:'🌟🌟', url:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX2-Uds0M723ZXstza-qnrhK', color:'#F39C12', bg:'#fffbf0'},
-];
 const TECH_CATS = [
   {name:'基礎力', color:'#DB444C', url:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX2-Uds0M723ZXstza-qnrhK'},
   {name:'ジャブ', color:'#5BB9CD', url:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX1fASnItHZ-hBx3QlCIHXeX'},
@@ -568,23 +177,19 @@ const TECH_CATS = [
   {name:'ボケシング', color:'#888', url:'https://www.youtube.com/playlist?list=PL-gAc3kb2RX1eJ9qfI9tGjBxwscDDHxAI'},
 ];
 
-const BASICS_KEY = 'basics_watch';
-function getBasicsWatch(){try{return JSON.parse(localStorage.getItem(BASICS_KEY)||'{}');}catch{return{};}}
-function saveBasicsWatch(obj){localStorage.setItem(BASICS_KEY,JSON.stringify(obj));}
-
 let MEMBER = null;
 let PROGRESS = {};
+let TECH_ALL = false;
+const TECH_FIRST = ['ジャブ','ワンツー','フック','アッパー','ディフェンス','カウンター','ダッキング','サンドバッグ'];
 
-function tick(){const n=new Date();document.getElementById('clock').textContent=`${n.getHours()}:${String(n.getMinutes()).padStart(2,'0')}`;}
-tick();setInterval(tick,10000);
-
-function sw(tab, btn, title){
-  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('tab-'+tab).classList.add('active');
-  document.getElementById('page-title').textContent = title;
+function sw(t){
+  document.getElementById('pane-lv').classList.toggle('on', t==='lv');
+  document.getElementById('pane-tech').classList.toggle('on', t==='tech');
+  document.getElementById('tb-lv').classList.toggle('on', t==='lv');
+  document.getElementById('tb-tech').classList.toggle('on', t==='tech');
+  window.scrollTo(0,0);
 }
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500);}
 
 async function api(params, useGas1){
   const baseUrl = useGas1 ? GAS1_URL : GAS_URL;
@@ -608,12 +213,11 @@ async function api(params, useGas1){
   });
 }
 
+
 window.onload = async () => {
-  renderBasics();
-  renderLvs();
-  renderBadges();
   renderTech();
-  renderWeightPage();
+  renderLvs();
+  renderType();
   if(MEMBER_ID){
     await loadMember();
     await loadFreeMonthInfo();
@@ -623,7 +227,6 @@ window.onload = async () => {
     lineAutoLink();
   }
 };
-
 /* ===== LINE自動連携（LIFF）: 初回だけ名前＋誕生日、以降は自動 ===== */
 const LIFF_ID = '2008906687-OqQMRtK1';
 let LINE_UID = '';
@@ -678,6 +281,7 @@ async function submitLink(){
   else { msg.textContent = (r && r.data && r.data.message) || '通信に失敗しました。もう一度お試しください'; }
 }
 
+
 async function loadMember(){
   try{
     const d = await api({action:'getMember', id:MEMBER_ID});
@@ -685,23 +289,20 @@ async function loadMember(){
       MEMBER = d.data;
       PROGRESS = d.data.progress || {};
       if(!MEMBER.course){ try{ const ms=await api({action:'getMembers'}); const arr=(ms&&ms.data)||[]; const me=arr.find(x=>String(x.id)===String(MEMBER_ID)); if(me) MEMBER.course=me.course||''; }catch(e){} }
-      updateHeader();
-      updateProgress();
-      renderGrades();
+      document.getElementById('member-name').textContent = (MEMBER.name||'') + ' さん';
+      document.getElementById('member-grade').textContent = '○はトレーナーがつけます。できたら教えてね';
+      renderLvs();
     } else {
       document.getElementById('member-name').textContent = 'データなし';
       document.getElementById('member-grade').textContent = '会員情報が見つかりません';
-      document.getElementById('star-count').textContent = '---';
       renderLvs();
     }
   }catch(e){
     document.getElementById('member-name').textContent = 'エラー';
     document.getElementById('member-grade').textContent = '接続に失敗しました';
-    document.getElementById('star-count').textContent = '---';
     renderLvs();
   }
 }
-
 async function loadFreeMonthInfo(){
   try{
     const res = await api({action:'getFreeMonthMembers_Nyukai'}, true);
@@ -719,27 +320,6 @@ async function loadFreeMonthInfo(){
   }catch(e){}
 }
 
-function updateHeader(){
-  if(!MEMBER) return;
-  document.getElementById('member-name').textContent = (MEMBER.name||'') + ' さん';
-  document.getElementById('member-grade').textContent = MEMBER.grade || 'ホワイト前';
-  const badges = MEMBER.badges || {};
-  let stars = '';
-  let count = 0;
-  if(badges.defense){stars+='⭐';count++;}
-  if(badges.step){stars+='⭐';count++;}
-  if(badges.counter){stars+='⭐';count++;}
-  if(badges.basic){stars+='🌟🌟';count+=2;}
-  document.getElementById('member-stars').textContent = stars;
-  document.getElementById('star-count').textContent = count > 0 ? stars : '―';
-  const badgeIcons = [];
-  if(badges.defense) badgeIcons.push('<span title="ディフェンスマイスター" style="font-size:14px;">🛡️</span>');
-  if(badges.step)    badgeIcons.push('<span title="ステップマイスター" style="font-size:14px;">👟</span>');
-  if(badges.counter) badgeIcons.push('<span title="カウンターマイスター" style="font-size:14px;">⚡</span>');
-  if(badges.basic)   badgeIcons.push('<span title="ベーシックマイスター" style="font-size:14px;">👑</span>');
-  const badgeEl = document.getElementById('badge-icons');
-  if(badgeEl) badgeEl.innerHTML = badgeIcons.join('');
-}
 
 const LV_NB=['構え・ガード・戻し','ジャブ','ストレート（ワンツー）','ステップ（前後）','フック（左右）','アッパー（左右）','サイドステップ（左右）','ボディ（ジャブ・ストレート）','ディフェンス','マスボクシング 2分1R','ブロッキング','ショートレンジ','ボディアッパー','基本カウンター','スパーリング'];
 const LV_NK=['構え・ガード・戻し','ジャブ・ストレート','ミドルキック','フック・アッパー','膝蹴り','フットワーク＋コンボ'];
@@ -758,246 +338,47 @@ function lvInfo(){
   const ids=names.map((_,i)=>(kick?'klv':'lv')+(i+1));
   return {kick,names,ids};
 }
-function updateProgress(){ renderLvs(); }
 function renderLvs(){
   const {kick,names,ids}=lvInfo();
   const p=PROGRESS||{};
-  const done=ids.filter(id=>p[id]==='○').length;
   let cur=0;for(const id of ids){if(p[id]==='○')cur++;else break;}
-  const total=names.length,pct=Math.round(done/total*100);
+  const total=names.length;
   const el=id=>document.getElementById(id);
-  if(el('prog-count'))el('prog-count').innerHTML=`${done}<span>/${total}</span>`;
-  if(el('prog-pct'))el('prog-pct').textContent=pct+'%';
-  if(el('prog-fill'))el('prog-fill').style.width=pct+'%';
-  if(el('lv-title'))el('lv-title').textContent=kick?'キックボクササイズ Lv.':'ボクシング Lv.';
-  if(el('prog-sub'))el('prog-sub').textContent=!MEMBER?'':(cur>=total?'🎉 全部クリア！':`次は Lv.${cur+1} ${names[cur]}`);
-  if(el('member-grade')&&MEMBER)el('member-grade').textContent=cur>0?`Lv.${cur} クリア`:'Lv.1 に挑戦中';
-  if(el('lv-list'))el('lv-list').innerHTML=names.map((n,i)=>{
-    const ok=p[ids[i]]==='○',next=!ok&&i===cur;
-    return `<div style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;${next?'border:2px solid var(--red);':'border:2px solid transparent;'}">
-      <div style="min-width:46px;font-weight:900;color:var(--red-dark);font-size:14px;">Lv.${i+1}</div>
-      <div style="flex:1;font-weight:700;font-size:14px;">${n}${next?'<span style="margin-left:6px;font-size:10px;color:#fff;background:var(--red);border-radius:8px;padding:2px 6px;">次はここ</span>':''}</div>
-      <div style="width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;${ok?'background:var(--red);color:#fff;':'border:2px solid #ddd;color:#ddd;'}">${ok?'○':''}</div>
-    </div>`;}).join('');
-}
-
-function getStatus(id){return PROGRESS[id] || '未着手';}
-
-function renderBasics(){
-  const watch = getBasicsWatch();
-  document.getElementById('basics-list').innerHTML = BASICS.map(item=>{
-    const watched = !!watch[item.id];
-    const cls = watched ? 'watched' : 'unwatched';
-    return `<div class="ci ${cls}" id="ci-basic-${item.id}">
-      <div class="ci-thumb" onclick="openVideo('${item.url}')" style="cursor:pointer;">
-        <img src="https://img.youtube.com/vi/${item.vid}/default.jpg"
-             onerror="this.style.display='none';this.nextSibling.style.display='flex'"
-             alt="${item.name}">
-        <div style="display:none;align-items:center;justify-content:center;width:100%;height:100%;">
-          <svg class="ci-play" viewBox="0 0 10 10" fill="${watched?'#5BB9CD':'#DB444C'}"><polygon points="2,1 9,5 2,9"/></svg>
-        </div>
-      </div>
-      <div class="ci-info">
-        <div class="ci-name">${item.name}</div>
-        <div style="display:flex;gap:6px;margin-top:6px;">
-          <button onclick="setBasicWatch('${item.id}',false)" style="font-size:9px;padding:4px 12px;border-radius:6px;border:1.5px solid ${!watched?'#DB444C':'#ddd'};background:${!watched?'#DB444C':'white'};color:${!watched?'white':'#aaa'};cursor:pointer;font-family:inherit;font-weight:700;">未視聴</button>
-          <button onclick="setBasicWatch('${item.id}',true)" style="font-size:9px;padding:4px 12px;border-radius:6px;border:1.5px solid ${watched?'#5BB9CD':'#ddd'};background:${watched?'#5BB9CD':'white'};color:${watched?'white':'#aaa'};cursor:pointer;font-family:inherit;font-weight:700;">視聴済み ✓</button>
-        </div>
-      </div>
-    </div>`;
+  el('lv-num').textContent = MEMBER ? cur : '-';
+  const course = kick?'キックボクササイズ':'ボクシング';
+  el('lv-line').textContent = !MEMBER ? '' : (cur>0 ? course+' Lv.'+cur+' クリア！' : course+' Lv.1 に挑戦中');
+  el('lv-next').innerHTML = !MEMBER ? '' : (cur>=total ? '🎉 全部クリア！' : '次は <em>Lv.'+(cur+1)+' '+names[cur]+'</em>');
+  el('lv-list').innerHTML = names.map((n,i)=>{
+    const ok=p[ids[i]]==='○', now=!ok&&i===cur;
+    return '<div class="lv'+(ok?' ok':'')+(now?' now':'')+'"><div class="n">Lv.'+(i+1)+'</div><div class="t">'+n+'</div><div class="o">'+(ok?'○':'')+'</div></div>';
   }).join('');
 }
 
-function setBasicWatch(id, watched){
-  const watch = getBasicsWatch();
-  watch[id] = watched;
-  saveBasicsWatch(watch);
-  renderBasics();
-  toast(watched ? '視聴済みにしました ✓' : '未視聴に戻しました');
-}
-
-function renderCurriculumItems(){
-  document.getElementById('curriculum-list').innerHTML = CURRICULUM.map(item=>{
-    const st = getStatus(item.id);
-    const cls = st==='合格'?'done':st==='挑戦中'?'trying':'none';
-    const playColor = st==='合格'?'#27ae60':st==='挑戦中'?'#5BB9CD':'#DB444C';
-    return `<div class="ci ${cls}" id="ci-${item.id}">
-      <div class="ci-thumb" onclick="openVideo('${item.url}')" style="cursor:pointer;">
-        <img src="https://img.youtube.com/vi/${item.vid}/default.jpg"
-             onerror="this.style.display='none';this.nextSibling.style.display='flex'"
-             alt="${item.name}">
-        <div style="display:none;align-items:center;justify-content:center;width:100%;height:100%;">
-          <svg class="ci-play" viewBox="0 0 10 10" fill="${playColor}"><polygon points="2,1 9,5 2,9"/></svg>
-        </div>
-      </div>
-      <div class="ci-info">
-        <div class="ci-num">${item.num}</div>
-        <div class="ci-name">${item.name}</div>
-        <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:nowrap;">
-          <button onclick="setStatus('${item.id}','未着手')" style="font-size:9px;padding:3px 7px;border-radius:6px;border:1.5px solid ${st==='未着手'?'#DB444C':'#ddd'};background:${st==='未着手'?'#DB444C':'white'};color:${st==='未着手'?'white':'#aaa'};cursor:pointer;font-family:inherit;font-weight:700;white-space:nowrap;">未着手</button>
-          <button onclick="setStatus('${item.id}','挑戦中')" style="font-size:9px;padding:3px 7px;border-radius:6px;border:1.5px solid ${st==='挑戦中'?'#5BB9CD':'#ddd'};background:${st==='挑戦中'?'#5BB9CD':'white'};color:${st==='挑戦中'?'white':'#aaa'};cursor:pointer;font-family:inherit;font-weight:700;white-space:nowrap;">挑戦中</button>
-          <button onclick="setStatus('${item.id}','合格')" style="font-size:9px;padding:3px 7px;border-radius:6px;border:1.5px solid ${st==='合格'?'#27ae60':'#ddd'};background:${st==='合格'?'#27ae60':'white'};color:${st==='合格'?'white':'#aaa'};cursor:pointer;font-family:inherit;font-weight:700;white-space:nowrap;">合格</button>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function openVideo(url){window.open(url,'_blank');}
-
-async function setStatus(id, status){
-  if(!MEMBER_ID){ toast('URLを確認してください'); return; }
-  PROGRESS[id] = status;
-  updateProgress();
-  toast(status + 'に変更しました');
+const STT={f:{n:'ファイター',d:'前に出て、相手よりも手数で上回り、自分から突破口を開くタイプ。'},b:{n:'ボクサー',d:'自分から打つこともできるし、カウンターを取ることもできる、バランス型。'},a:{n:'アウトボクサー',d:'距離を取って、足を使って、カウンターをしっかり取っていくタイプ。'}};
+const TB_URL='https://onebalanceyume-beep.github.io/textbook/textbook.html#ch8:s-8-3';
+function renderType(){
+  let c={f:0,b:0,a:0},ans=0;
   try{
-    await api({action:'updateCurriculum', id:MEMBER_ID, item:id, status:status});
-  }catch(e){ toast('保存に失敗しました'); }
-}
-
-function renderGrades(){
-  document.getElementById('badge-list-grade').innerHTML = badgeHtml();
-}
-
-function badgeHtml(){
-  const memberBadges = MEMBER?.badges || {};
-  const badgeKeys = ['defense','step','counter','basic'];
-  return BADGES.map((b,i)=>{
-    const earned = memberBadges[badgeKeys[i]];
-    return `<div class="badge-card ${earned?'earned':'locked-badge'}" onclick="window.open('${b.url}','_blank')" style="cursor:pointer;">
-      <div class="badge-icon" style="background:${b.bg};width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-        ${badgeSvg(i, b.color)}
-      </div>
-      <div style="flex:1;">
-        <div class="badge-name" style="color:${earned?b.color:'#aaa'};">${b.name} ${b.stars}</div>
-        <div class="badge-desc">${b.desc}</div>
-        <div style="font-size:10px;color:${earned?'#27ae60':'#bbb'};margin-top:4px;font-weight:700;">
-          ${earned?'✓ 取得済み':'🔒 トレーナーから付与されます'}
-        </div>
-      </div>
-      <svg class="badge-chevron" width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 2 L7 5 L3 8" stroke="#ccc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>`;
-  }).join('');
-}
-
-function badgeSvg(i, color){
-  const svgs = [
-    `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2 L17 6 L17 12 C17 16 10 19.5 10 19.5 C10 19.5 3 16 3 12 L3 6 Z" fill="${color}" opacity="0.12" stroke="${color}" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.5 10 L9 12.5 L13.5 7.5" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><ellipse cx="10" cy="17" rx="6" ry="2" fill="${color}" opacity="0.15"/><path d="M7 16 L7 9 Q7 5.5 10 5.5 Q13 5.5 13 9 L13 16" stroke="${color}" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M5 14 L7 16 L9 14" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M11 14 L13 16 L15 14" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
-    `<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 9 C5 5 8 2.5 11 2.5" stroke="${color}" stroke-width="1.4" stroke-linecap="round"/><path d="M5 9 L5 12 L8 12" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 13.5 L12 10.5 L15 13.5" stroke="${color}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="10.5" x2="12" y2="18" stroke="${color}" stroke-width="1.4" stroke-linecap="round"/></svg>`,
-    `<svg width="22" height="22" viewBox="0 0 22 22" fill="none"><polygon points="11,2 13.5,8.5 20,8.5 15,12.5 17,19 11,15.5 5,19 7,12.5 2,8.5 8.5,8.5" fill="${color}" opacity="0.15" stroke="${color}" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
-  ];
-  return svgs[i];
-}
-
-function renderBadges(){
-  document.getElementById('badge-list-tech').innerHTML = badgeHtml();
-}
-
-function renderTech(){
-  document.getElementById('tech-grid').innerHTML = TECH_CATS.map(t=>`
-    <div class="tech-item" onclick="window.open('${t.url}','_blank')">
-      <div class="tech-dot" style="background:${t.color};"></div>
-      <span class="tech-name" style="color:${t.color};">${t.name}</span>
-    </div>
-  `).join('');
-}
-
-const WEIGHT_KEY = 'weight_log';
-function getWeightLog(){try{return JSON.parse(localStorage.getItem(WEIGHT_KEY)||'[]');}catch{return[];}}
-function saveWeightLog(log){localStorage.setItem(WEIGHT_KEY,JSON.stringify(log));}
-
-function renderWeightPage(){
-  const log = getWeightLog();
-  const goalWeight = parseFloat(localStorage.getItem('goalWeight')||'0');
-  const cur = log.length > 0 ? log[log.length-1] : null;
-  document.getElementById('cur-weight').innerHTML = cur ? `${cur.w}<span>kg</span>` : `―<span>kg</span>`;
-  document.getElementById('cur-weight-date').textContent = cur ? cur.date + ' 更新' : '未記録';
-  document.getElementById('goal-weight').innerHTML = goalWeight > 0 ? `${goalWeight}<span>kg</span>` : `未設定<span></span>`;
-  if(cur && goalWeight > 0){
-    const diff = (cur.w - goalWeight).toFixed(1);
-    document.getElementById('weight-diff').textContent = diff > 0 ? `あと -${diff}kg` : '目標達成！🎉';
-    document.getElementById('weight-diff').style.color = diff > 0 ? 'var(--red)' : 'var(--green)';
+    const s=(JSON.parse(localStorage.getItem('tb_progress_v2')||'{}').style)||{};
+    ['q1','q2','q3','q4','q5','q6','q7'].forEach(q=>{if(s[q]&&c[s[q]]!==undefined){c[s[q]]++;ans++;}});
+  }catch(e){}
+  const box=document.getElementById('type-box');
+  if(ans===7){
+    const mx=Math.max(c.f,c.b,c.a);const top=['f','b','a'].filter(k=>c[k]===mx);
+    const k=top.length===1?top[0]:'b';
+    box.innerHTML='<div class="type"><div class="lab">YOUR STYLE</div><div class="nm">'+STT[k].n+'</div><p>'+STT[k].d+'</p><a class="btn" href="'+TB_URL+'">▶ もういちど診断する（1分）</a></div>';
   } else {
-    document.getElementById('weight-diff').textContent = '';
-  }
-  renderWeightChart(log, goalWeight);
-  renderWeightHistory(log);
-}
-
-function renderWeightChart(log, goal){
-  const svg = document.getElementById('weight-chart');
-  if(log.length < 2){svg.innerHTML='<text x="50%" y="50%" text-anchor="middle" font-size="9" fill="#bbb" font-family="sans-serif">データが2件以上になるとグラフが表示されます</text>';return;}
-  const W=300, H=80, pad={t:8,b:20,l:28,r:8};
-  const ws = log.map(l=>l.w);
-  let mn=Math.min(...ws, goal||Infinity), mx=Math.max(...ws, goal||0);
-  const range = mx-mn || 1;
-  mn -= range*0.1; mx += range*0.1;
-  const gw=W-pad.l-pad.r, gh=H-pad.t-pad.b;
-  const px=(i)=>pad.l+i*(gw/(log.length-1));
-  const py=(v)=>pad.t+gh-(((v-mn)/(mx-mn))*gh);
-  let html='';
-  for(let i=0;i<3;i++){const y=pad.t+i*(gh/2);html+=`<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="#f0f0f0" stroke-width="0.8"/>`;}
-  if(goal>0){const gy=py(goal);html+=`<line x1="${pad.l}" y1="${gy}" x2="${W-pad.r}" y2="${gy}" stroke="#5BB9CD" stroke-width="1" stroke-dasharray="3,2"/><text x="${W-pad.r-2}" y="${gy-2}" font-size="6" fill="#5BB9CD" font-family="sans-serif" text-anchor="end">目標</text>`;}
-  const pts=log.map((l,i)=>`${px(i)},${py(l.w)}`).join(' ');
-  html+=`<polyline points="${pts}" fill="none" stroke="#DB444C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
-  log.forEach((l,i)=>{html+=`<circle cx="${px(i)}" cy="${py(l.w)}" r="2.5" fill="#DB444C"/>`;});
-  [mn+(mx-mn)*0.8, mn+(mx-mn)*0.4, mn].forEach((v,i)=>{
-    html+=`<text x="${pad.l-2}" y="${pad.t+i*(gh/2)+4}" font-size="6" fill="#bbb" font-family="sans-serif" text-anchor="end">${v.toFixed(0)}</text>`;
-  });
-  const step = Math.max(1,Math.floor(log.length/5));
-  log.forEach((l,i)=>{if(i%step===0||i===log.length-1){html+=`<text x="${px(i)}" y="${H-4}" font-size="5.5" fill="#bbb" font-family="sans-serif" text-anchor="middle">${l.date.slice(5)}</text>`;}});
-  svg.innerHTML=html;
-}
-
-function renderWeightHistory(log){
-  if(log.length===0){document.getElementById('weight-history').innerHTML='<div style="padding:16px;text-align:center;font-size:11px;color:#bbb;">まだ記録がありません</div>';return;}
-  const rev = [...log].reverse().slice(0,10);
-  document.getElementById('weight-history').innerHTML=rev.map((l,i)=>{
-    const prev=rev[i+1];
-    const diff=prev?((l.w-prev.w).toFixed(1)):null;
-    const diffHtml=diff!==null?`<span class="history-diff" style="color:${diff<0?'var(--green)':diff>0?'var(--red)':'var(--text2)'}">${diff>0?'+':''}${diff}kg</span>`:'';
-    return `<div class="history-row"><span class="history-date">${l.date}</span><div style="display:flex;align-items:center;gap:8px;">${diffHtml}<span class="history-w">${l.w}kg</span></div></div>`;
-  }).join('');
-}
-
-function openWeightModal(){
-  document.getElementById('weight-modal').classList.add('open');
-  document.getElementById('weight-input').focus();
-  document.body.classList.add('no-scroll');
-}
-function openGoalModal(){
-  const cur = localStorage.getItem('goalWeight') || '';
-  const v = prompt('目標体重を入力してください（kg）', cur);
-  if(v && !isNaN(parseFloat(v))){
-    localStorage.setItem('goalWeight', parseFloat(v));
-    renderWeightPage();
-    toast(`目標体重を${parseFloat(v)}kgに設定しました`);
+    box.innerHTML='<div class="type"><div class="lab">YOUR STYLE</div><p style="margin-top:4px">7つの質問に答えると、あなたの戦い方のタイプが出ます。</p><a class="btn" href="'+TB_URL+'">▶ 戦い方タイプ診断をする（1分）</a></div>';
   }
 }
-function closeWeightModal(){
-  document.getElementById('weight-modal').classList.remove('open');
-  document.body.classList.remove('no-scroll');
+function renderTech(){
+  const first=TECH_FIRST.map(n=>TECH_CATS.find(t=>t.name===n)).filter(Boolean);
+  const list=TECH_ALL?TECH_CATS:first;
+  document.getElementById('tech-grid').innerHTML=list.map(t=>'<a href="'+t.url+'" target="_blank" rel="noopener">'+t.name+'</a>').join('');
+  document.getElementById('tech-more').textContent=TECH_ALL?'閉じる ▲':'すべての技を見る（'+TECH_CATS.length+'種類） ▶';
 }
-function handleModalClick(e){if(e.target===document.getElementById('weight-modal'))closeWeightModal();}
-function saveWeight(){
-  const v=parseFloat(document.getElementById('weight-input').value);
-  if(!v||v<30||v>200){toast('正しい体重を入力してください');return;}
-  const log=getWeightLog();
-  const today=new Date();
-  const date=`${today.getFullYear()}/${today.getMonth()+1}/${today.getDate()}`;
-  log.push({date,w:v});
-  saveWeightLog(log);
-  closeWeightModal();
-  renderWeightPage();
-  toast(`${v}kgを記録しました！`);
-}
-function toast(msg){
-  const el=document.getElementById('toast');
-  el.textContent=msg;
-  el.classList.add('show');
-  setTimeout(()=>el.classList.remove('show'),2500);
-}
+function toggleTech(){TECH_ALL=!TECH_ALL;renderTech();}
+
 </script>
 
 <div id="link-ov"><div class="lb">
