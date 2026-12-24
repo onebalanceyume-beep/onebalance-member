@@ -410,18 +410,22 @@ function initLiff(){
 initLiff();
 function notifyLine(p){
   var text='体験受付しました：'+p.name+'様（'+p.taikenType+'）';
+  var box=$('line-box');
+  if(!box){ box=document.createElement('div'); box.id='line-box'; box.style.cssText='margin:20px auto 0;max-width:320px;text-align:center;font-size:13px;line-height:1.7'; $('d-msg').parentNode.insertBefore(box,$('d-msg').nextSibling); }
+  box.textContent='LINEに受付完了を送っています…';
+  var done=false;
+  function sent(){ done=true; box.textContent='LINEのトークに受付完了を送りました'; }
+  function manual(why){
+    if(done) return; done=true;
+    box.innerHTML='<a id="line-send" style="display:block;padding:16px;background:#06C755;color:#fff;font-size:16px;font-weight:700;text-decoration:none;border-radius:8px">LINEに受付完了を送る</a><div style="margin-top:6px">ボタンを押して、LINEで「送信」してください</div><small style="color:#999"></small>';
+    box.querySelector('a').href='https://line.me/R/oaMessage/%40622ptifp/?'+encodeURIComponent(text);
+    box.querySelector('small').textContent='（自動送信できない理由：'+why+'）';
+  }
+  setTimeout(function(){manual('時間切れ')},8000);
   liffReady.then(function(ok){
-    if(!ok || !liff.isInClient()) return;
-    liff.sendMessages([{type:'text',text:text}]).catch(function(){
-      // 自動送信できない場合は、1タップで送れるボタンを出す
-      if($('line-send')) return;
-      var a=document.createElement('a');
-      a.id='line-send';
-      a.href='https://line.me/R/oaMessage/%40622ptifp/?'+encodeURIComponent(text);
-      a.textContent='LINEに受付完了を送る';
-      a.style.cssText='display:block;margin:20px auto 0;max-width:320px;padding:16px;background:#06C755;color:#fff;font-weight:700;text-align:center;text-decoration:none;border-radius:8px';
-      $('d-msg').parentNode.insertBefore(a,$('d-msg').nextSibling);
-    });
+    if(!ok) return manual('LINEの読み込み失敗');
+    if(!liff.isInClient()) return manual('LINEの外で開いています');
+    liff.sendMessages([{type:'text',text:text}]).then(sent,function(e){ done=false; manual(String((e&&(e.code||e.message))||'不明')); });
   });
 }
 
