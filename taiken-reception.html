@@ -197,7 +197,7 @@ body.kick .chosen img{object-position:center 85%}
       <div class="opts o3" id="g-list"><button type="button" class="opt" data-v="男性">男性</button><button type="button" class="opt" data-v="女性">女性</button><button type="button" class="opt" data-v="どちらでもない" style="font-size:12px">どちらでもない</button></div></div>
     <div class="fg"><div class="flbl">電話番号<span class="freq">必須</span></div><input class="finput" id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09012345678"></div>
     <div class="fg"><div class="flbl">住所<span class="freq">必須</span></div><input class="finput" id="address" autocomplete="street-address" placeholder="米子市車尾6丁目8-59"></div>
-    <div class="fg"><div class="flbl">生年月日<span class="freq">必須</span></div><input class="finput" id="birthday" type="date"></div>
+    <div class="fg"><div class="flbl">生年月日<span class="freq">必須</span></div><div style="display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px"><select class="finput" id="b-y" aria-label="生まれた年"></select><select class="finput" id="b-m" aria-label="生まれた月"></select><select class="finput" id="b-d" aria-label="生まれた日"></select></div><input type="hidden" id="birthday"></div>
   </div>
 
   <div class="blk">
@@ -215,14 +215,6 @@ body.kick .chosen img{object-position:center 85%}
       </div>
       <div class="other" id="k-other"><input class="finput" id="k-other-in" placeholder="きっかけを入力してください"></div>
       <div class="other" id="k-ref"><input class="finput" id="k-ref-in" placeholder="紹介してくれた方のお名前"></div></div>
-    <div class="fg"><div class="flbl">運動経験<span class="freq">必須</span></div><div class="note">※1つお選びください</div>
-      <div class="opts o1" id="u-list">
-        <button type="button" class="opt" data-v="ない">ない</button>
-        <button type="button" class="opt" data-v="少しある">少しある</button>
-        <button type="button" class="opt" data-v="部活経験がある">部活経験がある</button>
-        <button type="button" class="opt" data-v="スポーツジム経験ある">スポーツジム経験がある</button>
-        <button type="button" class="opt" data-v="現在運動している">現在運動している</button>
-      </div></div>
     <div class="fg"><div class="flbl">今のボクシング・キックボクササイズのイメージ<span class="freq">必須</span></div><div class="note">※複数選択できます</div>
       <div class="pills" id="i-list">
         <button type="button" class="pill" data-v="カッコいい">カッコいい</button>
@@ -296,7 +288,7 @@ var TYPES = {
   boxing:{label:'ボクシング体験', img:'images/course-boxing.jpg', ph:'長尾 儀弘', cls:''},
   kick:{label:'キックボクササイズ体験', img:'images/course-kick.jpg', ph:'長尾 儀子', cls:'kick'}
 };
-var S = {type:null, gender:null, kikkake:null, undou:null, images:[]};
+var S = {type:null, gender:null, kikkake:null, images:[]};
 
 /* キャッシュ・ズーム崩れ対策 */
 try{
@@ -333,7 +325,25 @@ function single(listId, key, after){
 }
 single('g-list','gender');
 single('k-list','kikkake', function(){ $('k-other').classList.toggle('show', S.kikkake==='その他'); $('k-ref').classList.toggle('show', S.kikkake==='友人の紹介'); });
-single('u-list','undou');
+
+/* 生年月日：年は1986年を最初に表示 */
+(function(){
+  var y=$('b-y'), m=$('b-m'), d=$('b-d');
+  function add(sel,v,t){ sel.add(new Option(t,v)); }
+  for(var i=new Date().getFullYear(); i>=1930; i--) add(y,i,i+'年');
+  y.value='1986';
+  add(m,'','月'); for(var j=1;j<=12;j++) add(m,j,j+'月');
+  function days(){
+    var keep=d.value, max=m.value?new Date(+y.value,+m.value,0).getDate():31;
+    d.length=0; add(d,'','日'); for(var k=1;k<=max;k++) add(d,k,k+'日');
+    if(keep && +keep<=max) d.value=keep;
+  }
+  function pad(n){return ('0'+n).slice(-2)}
+  function upd(){ $('birthday').value = (m.value&&d.value) ? y.value+'-'+pad(m.value)+'-'+pad(d.value) : ''; render(); }
+  days();
+  y.onchange=m.onchange=function(){days();upd()};
+  d.onchange=upd;
+})();
 $('i-list').querySelectorAll('.pill').forEach(function(p){
   p.onclick = function(){
     var v = p.dataset.v, i = S.images.indexOf(v);
@@ -357,7 +367,6 @@ function missing(){
   if(!$('birthday').value) m.push('生年月日');
   if(!S.kikkake || (S.kikkake==='その他' && !$('k-other-in').value.trim())) m.push('きっかけ');
   if(S.kikkake==='友人の紹介' && !$('k-ref-in').value.trim()) m.push('紹介してくれた方のお名前');
-  if(!S.undou) m.push('運動経験');
   if(!S.images.length) m.push('イメージ');
   if(!$('agree').checked) m.push('規約の同意');
   return m;
@@ -373,7 +382,6 @@ function render(){
     ['住所', $('address').value.trim()],
     ['生年月日', fmtDate($('birthday').value)],
     ['知ったきっかけ', S.kikkake ? kikkakeText() : ''],
-    ['運動経験', S.undou],
     ['イメージ', S.images.join('・')],
     ['規約', $('agree').checked ? '同意済み' : '']
   ];
@@ -440,7 +448,7 @@ function send(){
     address: $('address').value.trim(),
     birthday: $('birthday').value,
     kikkake: kikkakeText(),
-    undou: S.undou,
+    undou: '－', /* 質問は廃止。保存先の列は残す */
     images: S.images.join(','),
     termsAgreed: '上記の体験利用規約をすべて読み、内容に同意します'
   };
