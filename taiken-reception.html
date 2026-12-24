@@ -396,6 +396,35 @@ function jsonp(url, cb){
   setTimeout(function(){fin({success:false,message:'通信がタイムアウトしました'})},20000);
 }
 
+/* LINE（体験受付）から開いた時は、受付完了を本人のトークに自動送信する */
+var LIFF_ID='2008906687-SrkeGLPh', liffReady=null;
+function initLiff(){
+  liffReady = new Promise(function(ok){
+    var sc=document.createElement('script');
+    sc.src='https://static.line-scdn.net/liff/edge/2/sdk.js';
+    sc.onload=function(){ liff.init({liffId:LIFF_ID}).then(function(){ok(true)},function(){ok(false)}) };
+    sc.onerror=function(){ok(false)};
+    document.head.appendChild(sc);
+  });
+}
+initLiff();
+function notifyLine(p){
+  var text='体験受付しました：'+p.name+'様（'+p.taikenType+'）';
+  liffReady.then(function(ok){
+    if(!ok || !liff.isInClient()) return;
+    liff.sendMessages([{type:'text',text:text}]).catch(function(){
+      // 自動送信できない場合は、1タップで送れるボタンを出す
+      if($('line-send')) return;
+      var a=document.createElement('a');
+      a.id='line-send';
+      a.href='https://line.me/R/oaMessage/%40622ptifp/?'+encodeURIComponent(text);
+      a.textContent='LINEに受付完了を送る';
+      a.style.cssText='display:block;margin:20px auto 0;max-width:320px;padding:16px;background:#06C755;color:#fff;font-weight:700;text-align:center;text-decoration:none;border-radius:8px';
+      $('d-msg').parentNode.insertBefore(a,$('d-msg').nextSibling);
+    });
+  });
+}
+
 function send(){
   var m = missing(); if(m.length){render();return}
   $('lov').classList.add('on');
@@ -421,6 +450,7 @@ function send(){
       $('d-img').src = TYPES[S.type].img;
       $('d-msg').innerHTML = '30分間の'+TYPES[S.type].label+'<br>楽しんでいってください！';
       show('pd');
+      notifyLine(payload);
     }else{
       alert('送信に失敗しました。\n'+((res&&res.message)||'時間をおいて再度お試しください'));
     }
