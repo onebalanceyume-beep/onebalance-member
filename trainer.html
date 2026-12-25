@@ -189,6 +189,9 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
 .lvbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid #ddd;border-radius:8px;padding:10px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 .lvbtn .lvmark{flex:0 0 28px;height:28px;border:2px solid #333;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#DD0B1B;}
 .lvbtn.on{background:#fff1f2;border-color:#DD0B1B;}
+button,.mi,.lvbtn{touch-action:manipulation;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+.ms.lv-top{border:2px solid #DD0B1B;border-radius:10px;padding:12px;background:#fffafa;}
 .lvbtn.on .lvmark{background:#DD0B1B;color:#fff;border-color:#DD0B1B;}
 .lvbtn b{color:#DD0B1B;margin-right:4px;}
 </style>
@@ -209,7 +212,7 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
 <div class="g-loading-overlay" id="gLoading"><div class="g-spinner"></div></div>
 <div class="header">
   <div class="header-inner">
-    <div class="logo">one-BALANCE<span>BOXING GYM TRAINER</span></div>
+    <div class="logo">one-BALANCE<span>BOXING GYM TRAINER ・ v2.1.0</span></div>
     <div class="hdate"><div class="big" id="dd"></div><div id="dt"></div></div>
   </div>
   <div class="tabs">
@@ -405,7 +408,7 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
     <div class="card-title">アプリ情報</div>
     <div style="font-size:13px;color:var(--text2);line-height:2.2">
       <div>アプリ名：one-BALANCE トレーナー管理</div>
-      <div>バージョン：2.0.3（会社名義の照合対応）</div>
+      <div>バージョン：2.1.0（Lv.○を一番上に・バッジ廃止）</div>
       <div>赤 #DB444C / 青 #5BB9CD</div>
     </div>
   </div>
@@ -416,6 +419,14 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
 <div class="modal-overlay" id="mm" onclick="clm(event)">
   <div class="modal">
     <div class="mh"><div class="mt" id="mn">-</div><button class="mx" onclick="clmd()">×</button></div>
+    <div class="ms lv-top">
+      <div class="mst">Lv.（できたらタップで○。もう一度タップで消える）</div>
+      <div class="ggrid" id="gg"></div>
+    </div>
+    <div class="ms" style="display:none">
+      <div class="mst">マイスターバッジ付与</div>
+      <div class="badge-award" id="badge-award"></div>
+    </div>
     <div class="ms">
       <div class="mst">基本情報</div>
       <div class="ir"><span class="il">フリガナ</span><span class="iv" id="mk">-</span></div>
@@ -476,14 +487,6 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
       <button class="btn btn-blue btn-sm" onclick="changeCourse()">💾 コースを変更する</button>
     </div>
     <div class="ms">
-      <div class="mst">Lv.（できたらタップで○。もう一度タップで消える）</div>
-      <div class="ggrid" id="gg"></div>
-    </div>
-    <div class="ms">
-      <div class="mst">マイスターバッジ付与</div>
-      <div class="badge-award" id="badge-award"></div>
-    </div>
-    <div class="ms">
       <div class="mst">状態変更</div>
       <div class="btn-row">
         <button class="btn btn-green btn-sm" onclick="upSt('在籍')">✅ 在籍</button>
@@ -497,6 +500,17 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#f8f
 <div class="toast" id="toast"></div>
 
 <script>
+const APP_VER='2.1.0';
+(function verCheck(){
+  try{
+    fetch('trainer-version.json?_t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{
+      if(j&&j.v&&j.v!==APP_VER){
+        const k='verReload_'+j.v;
+        if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+j.v+'&_t='+Date.now());}
+      }
+    }).catch(()=>{});
+  }catch(e){}
+})();
 (function cacheControl(){
   if('serviceWorker' in navigator){
     navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.unregister());}).catch(()=>{});
