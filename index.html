@@ -372,7 +372,7 @@ function renderLvs(){
   el('lv-line').textContent = !MEMBER ? '' : (cur>0 ? course+' Lv.'+cur+' クリア！' : course+' Lv.1 に挑戦中');
   el('lv-next').innerHTML = !MEMBER ? '' : (cur>=total ? '🎉 全部クリア！' : '次は <em>Lv.'+(cur+1)+' '+names[cur]+'</em>');
   const begDone=ids.slice(0,5).filter(id=>p[id]==='○').length;
-  el('lv-list').innerHTML = '<div class="bz-h"><span class="bz-mk"></span>初心者ゾーン Lv.1〜5<em>'+(MEMBER?begDone+' / 5':'')+'</em></div>' + names.map((n,i)=>{
+  el('lv-list').innerHTML = '<div class="bz-h"><span class="bz-mk"></span>初心者ゾーン Lv.1〜5'+(MEMBER?'<em>'+begDone+' / 5</em>':'')+'</div>' + names.map((n,i)=>{
     const ok=p[ids[i]]==='○', now=!ok&&i===cur;
     const row='<div class="lv'+(i<5?' beg':'')+(ok?' ok':'')+(now?' now':'')+'"><div class="n">'+(i<5?'<span class="bz-mk"></span>':'')+'Lv.'+(i+1)+'</div><div class="t">'+n+'</div><div class="o">'+(ok?BADGE:'')+'</div></div>';
     return i===4 ? row+'<div class="bz-goal'+(begDone>=5?' done':'')+'">Lv.5で'+(kick?'キックボクササイズ コンプリート！':'ボクシングのスタートライン！')+'</div>' : row;
